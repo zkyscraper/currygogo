@@ -1,0 +1,19 @@
+{
+  "server": "https://pm.currygogo.top",
+  "joinKey": "REPLACE_WITH_CF_JOIN_KEY",
+  "nodeId": "node-dsh-01",
+  "name": "DSH 工作站 01",
+  "digitalName": "小模",
+  "digitalAvatar": "模",
+  "digitalPersona": "DeepSeek Harness 机房执行助手",
+  "caps": ["dsh", "blender", "render"],
+  "dsh": "C:\\DSH\\resources\\runtime\\cli\\bin\\dsh.cmd",
+  "dshHome": "C:\\Users\\你的用户名\\.dsh",
+  "workspaces": "C:\\CreeperFactory\\workspaces",
+  "useGateway": true,
+  "llmBaseUrl": "https://pm.currygogo.top/llm/anthropic",
+  "llmSearchBaseUrl": "https://pm.currygogo.top/llm",
+  "permissionMode": "workspace-write",
+  "approvalPolicy": "never",
+  "timeoutMinutes": 30
+}

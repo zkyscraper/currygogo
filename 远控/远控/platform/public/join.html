@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>机房 DSH 接入 · 苦力狗工厂</title>
+    <meta name="theme-color" content="#f2f0ea" />
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <link rel="stylesheet" href="/css/join.css" />
+    <script src="/js/join.js" defer></script>
+  </head>
+  <body class="join-page">
+    <header class="join-topbar">
+      <a class="brand" href="/" aria-label="苦力狗工厂">
+        <img src="/assets/brand/badge.png" alt="" width="30" height="30" />
+        <span class="brand-copy"><strong>苦力狗工厂</strong><span>DSH BRIDGE / JOIN</span></span>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="/">登录平台</a>
+    </header>
+
+    <main class="join-main">
+      <section class="join-hero">
+        <span class="mono-label">JOIN / DSH BRIDGE</span>
+        <h1>把机房工作站接进苦力狗工厂</h1>
+        <p>
+          机房电脑继续跑 DeepSeek Harness，桥接程序负责把项目聊天和任务转给 DSH。
+          模型 Key 在平台服务器，机房不需要单独输入。
+        </p>
+        <p class="join-note" id="noCode">
+          当前页面没有接入码。请管理员在「管理 → 接入工作站」生成一次性接入码，再把链接发给机房电脑。
+        </p>
+      </section>
+
+      <section class="join-grid">
+        <article class="panel join-card" id="codeCard" hidden>
+          <h2>一次性接入码</h2>
+          <p class="join-sub">15 分钟内有效，只能使用一次。</p>
+          <div class="join-code-row">
+            <code class="join-code" id="joinCode">—</code>
+            <span class="badge accent" id="joinExpiry">等待执行</span>
+          </div>
+          <p class="join-sub" style="margin-top:14px">
+            在机房电脑上打开 PowerShell，执行下面三行。DSH 也可以直接读本页并执行它；如果当前是 cmd，先输入
+            <code>powershell</code> 回车。
+          </p>
+          <pre class="join-command" id="joinCommand"></pre>
+          <div class="join-actions">
+            <button class="btn btn-primary btn-sm" type="button" id="copyCommand">复制命令</button>
+            <span class="join-hint">执行后会自动下载桥、写配置并启动。</span>
+          </div>
+        </article>
+
+        <article class="panel join-card">
+          <h2>手动接入</h2>
+          <p class="join-sub">不想用一次性码时，也可以手动下载、填配置。</p>
+          <ol class="join-steps">
+            <li>下载并解压 <a href="/downloads/dsh-bridge-portable.zip">dsh-bridge-portable.zip</a>。</li>
+            <li>把 <code>dsh\bridge.config.example.json</code> 复制为 <code>dsh\bridge.config.json</code>。</li>
+            <li>填 <code>server</code>、<code>joinKey</code>、<code>nodeId</code>、<code>dsh</code>、<code>dshHome</code>、<code>workspaces</code>。</li>
+            <li>保持 <code>useGateway=true</code>，双击 <code>start-bridge.bat</code>。</li>
+          </ol>
+          <p class="join-sub">
+            Join Key 在管理页「接入工作站」里点「显示 / 复制」，不要发到公开群。
+          </p>
+          <a class="btn btn-ghost btn-sm" href="/downloads/dsh-bridge-portable.zip">下载桥接包</a>
+        </article>
+
+        <article class="panel join-card">
+          <h2>接口</h2>
+          <p class="join-sub">给管理员脚本或 DSH 自动化使用。</p>
+          <pre class="join-command">POST /api/admin/enrollment      （管理员，生成一次性接入码）
+GET  /api/enroll/&lt;code&gt;          （一次性，换取 joinKey / packageUrl）
+GET  /downloads/dsh-bridge-portable.zip
+GET  /join.ps1                   （自助安装脚本）</pre>
+          <p class="join-sub">
+            真 DeepSeek Key 只在平台服务器；脚本换取的是节点配置，不会把 Key 写到机房。
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="join-footer">
+      <span>苦力狗工厂 · DCC / 展厅工作站协同</span>
+      <a href="/">返回平台</a>
+    </footer>
+  </body>
+</html>

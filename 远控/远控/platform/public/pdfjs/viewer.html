@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=3,user-scalable=yes">
+<title>PDF</title>
+<link rel="stylesheet" href="./web/pdf_viewer.css">
+<style>
+html,body{margin:0;height:100%;background:#2b2b2b;}
+#viewerContainer{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;}
+.pdfViewer .page{margin:6px auto;border:0;}
+#error{color:#fff;font:14px/1.6 sans-serif;padding:24px;}
+</style>
+</head>
+<body>
+<div id="viewerContainer"><div id="viewer" class="pdfViewer"></div></div>
+<script src="./build/pdf.js"></script>
+<script src="./web/pdf_viewer.js"></script>
+<script>
+(function () {
+  const file = new URLSearchParams(location.search).get('file');
+  if (!file) {
+    document.body.innerHTML = '<div id="error">没有 PDF 地址</div>';
+    return;
+  }
+  const container = document.getElementById('viewerContainer');
+  const eventBus = new pdfjsViewer.EventBus();
+  const linkService = new pdfjsViewer.PDFLinkService({ eventBus });
+  const viewer = new pdfjsViewer.PDFViewer({ container, eventBus, linkService });
+  linkService.setViewer(viewer);
+  pdfjsLib.GlobalWorkerOptions.workerSrc = './build/pdf.worker.js';
+  pdfjsLib.getDocument({
+    url: file,
+    cMapUrl: './cmaps/',
+    cMapPacked: true,
+    standardFontDataUrl: './standard_fonts/'
+  }).promise.then((pdf) => {
+    linkService.setDocument(pdf, null);
+    viewer.setDocument(pdf);
+    try { viewer.currentScaleValue = 'page-width'; } catch (_) {}
+  }).catch((err) => {
+    document.body.innerHTML = '<div id="error">PDF 加载失败：' + (err && err.message ? err.message : err) + '</div>';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苦力怕工厂 · 视觉验收报告</title>
+<style>
+:root{--bg:#070c09;--panel:#0d1711;--line:#233528;--text:#e8f3ec;--muted:#82968a;--green:#7ee787;--amber:#f0b429;--red:#ff7b72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,rgba(126,231,135,.06),transparent 70%),var(--bg);color:var(--text);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:1280px;margin:auto;padding:34px 26px 70px}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px}
+h1{font-size:30px;letter-spacing:-.03em;margin:0 0 4px}.sub{color:var(--muted);font-size:12px}
+.badge{display:inline-flex;gap:6px;align-items:center;border:1px solid rgba(126,231,135,.3);color:var(--green);border-radius:999px;padding:5px 10px;font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:22px 0}
+.card{background:linear-gradient(160deg,rgba(18,32,23,.8),rgba(9,16,12,.9));border:1px solid var(--line);border-radius:12px;padding:14px}
+.card strong{display:block;font-size:26px;color:var(--green);line-height:1.2}.card span{font-size:10px;color:var(--muted)}
+h2{font-size:20px;margin:34px 0 12px}h3{font-size:13px;margin:0 0 8px;color:#c2d3c8}
+.video{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#050a07;box-shadow:0 24px 60px -30px #000}
+.video video{display:block;width:100%;max-height:620px;background:#050a07}
+.video-bar{display:flex;align-items:center;gap:10px;padding:9px 13px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}
+.video-bar i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.poster{width:100%;margin-top:12px;border:1px solid var(--line);border-radius:12px;display:block}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shot{margin:0;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--panel)}
+.shot button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#050a07}
+figcaption{padding:8px 10px;font-size:10px;color:var(--muted);line-height:1.5}
+figcaption span{display:inline-block;margin-right:7px;padding:1px 5px;border:1px solid var(--line);border-radius:4px;color:var(--green);font-family:Consolas,monospace;font-size:9px}
+.runs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.run{border:1px solid var(--line);border-radius:11px;background:var(--panel);padding:10px}
+.run-pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.run figure{margin:0}.run img{display:block;width:100%;border:1px solid var(--line);border-radius:6px;background:#050a07}.run figcaption{padding:4px 2px;font-size:9px}
+.run h3{font-family:Consolas,monospace;color:var(--green);font-size:11px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:11px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}th{color:var(--muted);font-weight:500}
+td.pass{color:var(--green)}td.fail{color:var(--red)}
+.note{border:1px solid rgba(240,180,41,.25);background:rgba(240,180,41,.05);border-radius:10px;padding:12px 14px;color:#d8c59c;font-size:11px;margin-top:14px}
+ul{color:var(--muted);font-size:12px}li{margin:4px 0}
+.lightbox{position:fixed;inset:0;z-index:99;display:none;place-items:center;background:rgba(2,6,4,.9);padding:3vw}
+.lightbox.show{display:grid}.lightbox img{max-width:96vw;max-height:92vh;border:1px solid var(--line-strong);border-radius:8px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr}.runs{grid-template-columns:1fr}.top{display:block}}
+</style></head><body><div class="wrap">
+<div class="top"><div><div class="badge">● 150 / 150 PASS · 100%</div><h1>苦力怕工厂 · 视觉验收报告</h1>
+<div class="sub">2026/11/25 13:07:33 · Windows_NT 10.0.19045 · Node v24.21.0 · 10 轮独立用户</div></div>
+<div class="sub">先看录屏与截图；文字矩阵在下方</div></div>
+<div class="cards">
+<div class="card"><strong>170</strong><span>总执行次数</span></div>
+<div class="card"><strong>170</strong><span>PASS</span></div>
+<div class="card"><strong>0</strong><span>FAIL</span></div>
+<div class="card"><strong>100%</strong><span>通过率</span></div>
+<div class="card"><strong>16265ms</strong><span>平均单轮</span></div>
+</div>
+<h2>双视角录屏</h2>
+<div class="video"><video controls playsinline preload="metadata" poster="evidence/06-task-review.png">
+<source src="evidence/showcase.mp4" type="video/mp4">
+<source src="evidence/admin-view.webm" type="video/webm"><source src="evidence/member-view.webm" type="video/webm">
+</video><div class="video-bar"><i></i>左：管理员视角 · 右：独立成员 A 视角 · 真实回放，不是静态拼接</div></div>
+<img class="poster" src="evidence/06-task-review.png" alt="任务验收截图">
+<h2>关键截图</h2>
+<div class="gallery"><figure class="shot"><button type="button" data-full="evidence/01-login.png">
+        <img src="evidence/01-login.png" alt="登录页：账号密码 + 独立工作区" loading="lazy">
+      </button><figcaption><span>T1</span>登录页：账号密码 + 独立工作区</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/02b-project-created.png">
+        <img src="evidence/02b-project-created.png" alt="每个项目自动创建一条独立群聊线" loading="lazy">
+      </button><figcaption><span>T16</span>每个项目自动创建一条独立群聊线</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/04-admin-message.png">
+        <img src="evidence/04-admin-message.png" alt="成员消息经 WebSocket 实时到达管理员" loading="lazy">
+      </button><figcaption><span>T4</span>成员消息经 WebSocket 实时到达管理员</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/04b-project-media.png">
+        <img src="evidence/04b-project-media.png" alt="项目群聊可直接发图片，缩略图可点开" loading="lazy">
+      </button><figcaption><span>T14</span>项目群聊可直接发图片，缩略图可点开</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/04c-media-viewer.png">
+        <img src="evidence/04c-media-viewer.png" alt="图片点开后全屏查看" loading="lazy">
+      </button><figcaption><span>T14</span>图片点开后全屏查看</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/04d-video-viewer.png">
+        <img src="evidence/04d-video-viewer.png" alt="视频参考点开后全屏播放" loading="lazy">
+      </button><figcaption><span>T17</span>视频参考点开后全屏播放</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/05-task-running.png">
+        <img src="evidence/05-task-running.png" alt="图片作为参考随任务下发，Agent 开始执行" loading="lazy">
+      </button><figcaption><span>T5/T17</span>图片作为参考随任务下发，Agent 开始执行</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/06-task-review.png">
+        <img src="evidence/06-task-review.png" alt="任务进入待验收：成果列表、预览与日志" loading="lazy">
+      </button><figcaption><span>T6</span>任务进入待验收：成果列表、预览与日志</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/07-task-done.png">
+        <img src="evidence/07-task-done.png" alt="成员验收通过，任务完成" loading="lazy">
+      </button><figcaption><span>T6</span>成员验收通过，任务完成</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/08-board.png">
+        <img src="evidence/08-board.png" alt="看板：待验收任务进入已完成列" loading="lazy">
+      </button><figcaption><span>T7</span>看板：待验收任务进入已完成列</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/09-human-task.png">
+        <img src="evidence/09-human-task.png" alt="人工任务分配给独立成员 B，可由人完成" loading="lazy">
+      </button><figcaption><span>T8</span>人工任务分配给独立成员 B，可由人完成</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/10-nodes.png">
+        <img src="evidence/10-nodes.png" alt="工作站与数字人：在线状态、能力标签、当前任务" loading="lazy">
+      </button><figcaption><span>T11</span>工作站与数字人：在线状态、能力标签、当前任务</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/11-nodes-edited.png">
+        <img src="evidence/11-nodes-edited.png" alt="管理员编辑数字人后，工作站页实时同步" loading="lazy">
+      </button><figcaption><span>T11</span>管理员编辑数字人后，工作站页实时同步</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/12-mobile.png">
+        <img src="evidence/12-mobile.png" alt="390px 手机视口：聊天、任务卡片、底部输入" loading="lazy">
+      </button><figcaption><span>T12</span>390px 手机视口：聊天、任务卡片、底部输入</figcaption></figure><figure class="shot"><button type="button" data-full="evidence/13-legacy.png">
+        <img src="evidence/13-legacy.png" alt="旧项目「曜阳远控」仍保留为异常兜底" loading="lazy">
+      </button><figcaption><span>T13</span>旧项目「曜阳远控」仍保留为异常兜底</figcaption></figure></div>
+<h2>10 轮视觉抽样</h2>
+<div class="runs"><div class="run"><h3>R1</h3><div class="run-pair">
+        <figure><img src="evidence/runs/run-1-board.png" alt="R1 看板" loading="lazy"><figcaption>看板</figcaption></figure>
+        <figure><img src="evidence/runs/run-1-member.png" alt="R1 成员" loading="lazy"><figcaption>成员任务</figcaption></figure>
+      </div></div><div class="run"><h3>R2</h3><div class="run-pair">
+        <figure><img src="evidence/runs/run-2-board.png" alt="R2 看板" loading="lazy"><figcaption>看板</figcaption></figure>
+        <figure><img src="evidence/runs/run-2-member.png" alt="R2 成员" loading="lazy"><figcaption>成员任务</figcaption></figure>
+      </div></div><div class="run"><h3>R3</h3><div class="run-pair">
+        <figure><img src="evidence/runs/run-3-board.png" alt="R3 看板" loading="lazy"><figcaption>看板</figcaption></figure>
+        <figure><img src="evidence/runs/run-3-member.png" alt="R3 成员" loading="lazy"><figcaption>成员任务</figcaption></figure>
+      </div></div><div class="run"><h3>R4</h3><div class="run-pair">
+        <figure><img src="evidence/runs/run-4-board.png" alt="R4 看板" loading="lazy"><figcaption>看板</figcaption></figure>
+        <figure><img src="evidence/runs/run-4-member.png" alt="R4 成员" loading="lazy"><figcaption>成员任务</figcaption></figure>
+      </div></div><div class="run"><h3>R5</h3><div class="run-pair">
+        <figure><img src="evidence/runs/run-5-board.png" alt="R5 看板" loading="lazy"><figcaption>看板</figcaption></figure>
+        <figure><img src="evidence/runs/run-5-member.png" alt="R5 成员" loading="lazy"><figcaption>成员任务</figcaption></figure>
+      </div></div><div class="run"><h3>R6</h3><div class="run-pair">
+        <figure><img src="evidence/runs/run-6-board.png" alt="R6 看板" loading="lazy"><figcaption>看板</figcaption></figure>
+        <figure><img src="evidence/runs/run-6-member.png" alt="R6 成员" loading="lazy"><figcaption>成员任务</figcaption></figure>
+      </div></div><div class="run"><h3>R7</h3><div class="run-pair">
+        <figure><img src="evidence/runs/run-7-board.png" alt="R7 看板" loading="lazy"><figcaption>看板</figcaption></figure>
+        <figure><img src="evidence/runs/run-7-member.png" alt="R7 成员" loading="lazy"><figcaption>成员任务</figcaption></figure>
+      </div></div><div class="run"><h3>R8</h3><div class="run-pair">
+        <figure><img src="evidence/runs/run-8-board.png" alt="R8 看板" loading="lazy"><figcaption>看板</figcaption></figure>
+        <figure><img src="evidence/runs/run-8-member.png" alt="R8 成员" loading="lazy"><figcaption>成员任务</figcaption></figure>
+      </div></div><div class="run"><h3>R9</h3><div class="run-pair">
+        <figure><img src="evidence/runs/run-9-board.png" alt="R9 看板" loading="lazy"><figcaption>看板</figcaption></figure>
+        <figure><img src="evidence/runs/run-9-member.png" alt="R9 成员" loading="lazy"><figcaption>成员任务</figcaption></figure>
+      </div></div><div class="run"><h3>R10</h3><div class="run-pair">
+        <figure><img src="evidence/runs/run-10-board.png" alt="R10 看板" loading="lazy"><figcaption>看板</figcaption></figure>
+        <figure><img src="evidence/runs/run-10-member.png" alt="R10 成员" loading="lazy"><figcaption>成员任务</figcaption></figure>
+      </div></div></div>
+<h2>用例矩阵</h2>
+<table><thead><tr><th>ID</th><th>用例</th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5</th><th>R6</th><th>R7</th><th>R8</th><th>R9</th><th>R10</th></tr></thead>
+<tbody><tr><td>T1</td><td>平台健康检查与管理员登录</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T2</td><td>管理员创建两个独立成员</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T3</td><td>独立成员可登录但不能创建账号</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T4</td><td>成员消息通过 WebSocket 到达管理员</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T5</td><td>成员 @数字人 创建任务并由模拟节点执行</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T6</td><td>成员打开任务、验收成果，聊天卡片同步完成</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T7</td><td>看板把任务归入已完成列</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T8</td><td>管理员可把任务分配给人，成员可完成</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T9</td><td>成员不能修改别人的任务</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T10</td><td>成员改密后旧密码失效、新密码生效</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T11</td><td>管理员可编辑数字人并同步到工作站页</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T12</td><td>手机视口无横向溢出且能打开任务</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T13</td><td>曜阳远控旧项目仍可启动并返回页面</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T14</td><td>邮件通道 dry-run 带「苦力怕工厂」标记且不实际发送</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T15</td><td>未知 @ 不会创建任务</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T16</td><td>每个项目自动获得独立群聊线</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr><tr><td>T17</td><td>图片作为任务参考并传回成果</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td><td class="pass">PASS</td></tr></tbody></table>
+<h2>每轮结果</h2>
+<table><thead><tr><th>轮次</th><th>PASS</th><th>FAIL</th><th>耗时</th><th>独立用户</th></tr></thead>
+<tbody><tr><td>R1</td><td class="pass">17</td><td class="">0</td><td>16373 ms</td><td>qa1_2403a / qa1_2403b</td></tr><tr><td>R2</td><td class="pass">17</td><td class="">0</td><td>16238 ms</td><td>qa2_1403a / qa2_1403b</td></tr><tr><td>R3</td><td class="pass">17</td><td class="">0</td><td>16233 ms</td><td>qa3_8b31a / qa3_8b31b</td></tr><tr><td>R4</td><td class="pass">17</td><td class="">0</td><td>16217 ms</td><td>qa4_1e26a / qa4_1e26b</td></tr><tr><td>R5</td><td class="pass">17</td><td class="">0</td><td>16385 ms</td><td>qa5_ccdaa / qa5_ccdab</td></tr><tr><td>R6</td><td class="pass">17</td><td class="">0</td><td>16246 ms</td><td>qa6_d4b7a / qa6_d4b7b</td></tr><tr><td>R7</td><td class="pass">17</td><td class="">0</td><td>16229 ms</td><td>qa7_9a51a / qa7_9a51b</td></tr><tr><td>R8</td><td class="pass">17</td><td class="">0</td><td>16269 ms</td><td>qa8_e5f9a / qa8_e5f9b</td></tr><tr><td>R9</td><td class="pass">17</td><td class="">0</td><td>16235 ms</td><td>qa9_9ef1a / qa9_9ef1b</td></tr><tr><td>R10</td><td class="pass">17</td><td class="">0</td><td>16221 ms</td><td>qa10_1bcaa / qa10_1bcab</td></tr></tbody></table>
+<div class="note"><strong>首轮调试：</strong>1 轮 14/17，修正成果渲染竞态、媒体查看器遮挡任务抽屉、T7 级联失败后，正式 10 轮达到 170/170。平台开发阶段另修了任务卡片实时状态、看板溢出、人工任务完成按钮、nodeId 注册、管理员改密等问题。</div>
+<h2>覆盖与边界</h2>
+<ul><li>曜阳远控（旧项目：静态/健康/下载基线）</li><li>苦力怕工厂（新平台：聊天/调度/看板/人机任务/权限/数字人/移动端）</li><li>苦力怕工厂邮件通道（dry-run 标记，不实际发信）</li></ul>
+<ul><li>未覆盖：真实 DeepSeek Harness、真实 3 台以上节点并发、小程序、对象存储、实际发信/公网隧道。</li>
+<li>邮件 dry-run 证据：<a href="evidence/email-dryrun.txt" style="color:var(--green)">evidence/email-dryrun.txt</a></li>
+<li>复现：<code>node test\harness-sim\run.js</code> → <code>node test\harness-sim\visual.js</code> → <code>node test\harness-sim\build-report.js</code></li></ul>
+</div><div class="lightbox" id="lightbox"><img id="lightboxImg" alt=""></div>
+<script>
+document.querySelectorAll('.shot button').forEach(function(b){b.addEventListener('click',function(){document.getElementById('lightboxImg').src=b.dataset.full;document.getElementById('lightbox').classList.add('show');});});
+document.getElementById('lightbox').addEventListener('click',function(){this.classList.remove('show');});
+</script></body></html>

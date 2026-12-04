@@ -1,0 +1,198 @@
+{
+ "main": [
+  {
+   "index": 1,
+   "title": "01_草原自驾_主角独自思考",
+   "big": "/assets/story/m01.webp",
+   "small": "/assets/story/m01-s.webp",
+   "bigKb": 82.7,
+   "smallKb": 26.3
+  },
+  {
+   "index": 2,
+   "title": "02_草原手机下达任务",
+   "big": "/assets/story/m02.webp",
+   "small": "/assets/story/m02-s.webp",
+   "bigKb": 81.5,
+   "smallKb": 26.1
+  },
+  {
+   "index": 3,
+   "title": "03_切换至地下工厂入口",
+   "big": "/assets/story/m03.webp",
+   "small": "/assets/story/m03-s.webp",
+   "bigKb": 153.1,
+   "smallKb": 39.9
+  },
+  {
+   "index": 4,
+   "title": "04_工作犬收到任务_继续敲键盘",
+   "big": "/assets/story/m04.webp",
+   "small": "/assets/story/m04-s.webp",
+   "bigKb": 117.9,
+   "smallKb": 36.9
+  },
+  {
+   "index": 5,
+   "title": "05_大型电脑车间_各岗位同时工作",
+   "big": "/assets/story/m05.webp",
+   "small": "/assets/story/m05-s.webp",
+   "bigKb": 318.0,
+   "smallKb": 72.7
+  },
+  {
+   "index": 6,
+   "title": "06_创作中枢_建模动画剪辑并行",
+   "big": "/assets/story/m06.webp",
+   "small": "/assets/story/m06-s.webp",
+   "bigKb": 314.6,
+   "smallKb": 71.9
+  },
+  {
+   "index": 7,
+   "title": "07_工厂完工_展厅成片预览",
+   "big": "/assets/story/m07.webp",
+   "small": "/assets/story/m07-s.webp",
+   "bigKb": 298.9,
+   "smallKb": 70.3
+  },
+  {
+   "index": 8,
+   "title": "08_工厂完工_全景成果复核",
+   "big": "/assets/story/m08.webp",
+   "small": "/assets/story/m08-s.webp",
+   "bigKb": 234.2,
+   "smallKb": 60.4
+  },
+  {
+   "index": 9,
+   "title": "09_主角远程收到成片_查看完成状态",
+   "big": "/assets/story/m09.webp",
+   "small": "/assets/story/m09-s.webp",
+   "bigKb": 142.6,
+   "smallKb": 41.1
+  },
+  {
+   "index": 10,
+   "title": "10_主角远程验收_点击确认",
+   "big": "/assets/story/m10.webp",
+   "small": "/assets/story/m10-s.webp",
+   "bigKb": 180.0,
+   "smallKb": 46.8
+  },
+  {
+   "index": 11,
+   "title": "11_验收后_主角继续享受草原夕阳",
+   "big": "/assets/story/m11.webp",
+   "small": "/assets/story/m11-s.webp",
+   "bigKb": 185.0,
+   "smallKb": 45.2
+  },
+  {
+   "index": 12,
+   "title": "12_结尾_人类睡觉苦力狗继续工作",
+   "big": "/assets/story/m12.webp",
+   "small": "/assets/story/m12-s.webp",
+   "bigKb": 290.7,
+   "smallKb": 69.3
+  }
+ ],
+ "alt": [
+  {
+   "index": 1,
+   "title": "01_草原手机下单_背面机位",
+   "big": "/assets/story/a01.webp",
+   "small": "/assets/story/a01-s.webp",
+   "bigKb": 91.9,
+   "smallKb": 27.1
+  },
+  {
+   "index": 2,
+   "title": "02_草原手机操作_侧后机位",
+   "big": "/assets/story/a02.webp",
+   "small": "/assets/story/a02-s.webp",
+   "bigKb": 86.0,
+   "smallKb": 26.9
+  },
+  {
+   "index": 3,
+   "title": "03_草原露营_远程查看手机",
+   "big": "/assets/story/a03.webp",
+   "small": "/assets/story/a03-s.webp",
+   "bigKb": 108.3,
+   "smallKb": 31.0
+  },
+  {
+   "index": 4,
+   "title": "04_电脑车间_密集工位近景",
+   "big": "/assets/story/a04.webp",
+   "small": "/assets/story/a04-s.webp",
+   "bigKb": 266.5,
+   "smallKb": 63.2
+  },
+  {
+   "index": 5,
+   "title": "05_电脑车间_多岗位全景",
+   "big": "/assets/story/a05.webp",
+   "small": "/assets/story/a05-s.webp",
+   "bigKb": 302.3,
+   "smallKb": 70.9
+  },
+  {
+   "index": 6,
+   "title": "06_电脑车间_高位鸟瞰",
+   "big": "/assets/story/a06.webp",
+   "small": "/assets/story/a06-s.webp",
+   "bigKb": 360.9,
+   "smallKb": 74.8
+  },
+  {
+   "index": 7,
+   "title": "07_展厅成片_工作犬电脑前检查",
+   "big": "/assets/story/a07.webp",
+   "small": "/assets/story/a07-s.webp",
+   "bigKb": 227.0,
+   "smallKb": 58.2
+  },
+  {
+   "index": 8,
+   "title": "08_展厅成片_大型显示器另一机位",
+   "big": "/assets/story/a08.webp",
+   "small": "/assets/story/a08-s.webp",
+   "bigKb": 243.3,
+   "smallKb": 60.8
+  },
+  {
+   "index": 9,
+   "title": "09_草原远程查看成果_笔记本版",
+   "big": "/assets/story/a09.webp",
+   "small": "/assets/story/a09-s.webp",
+   "bigKb": 179.4,
+   "smallKb": 47.2
+  },
+  {
+   "index": 10,
+   "title": "10_草原远程验收_展馆外观版",
+   "big": "/assets/story/a10.webp",
+   "small": "/assets/story/a10-s.webp",
+   "bigKb": 204.7,
+   "smallKb": 53.4
+  },
+  {
+   "index": 11,
+   "title": "11_验收通过_笔记本绿色确认版",
+   "big": "/assets/story/a11.webp",
+   "small": "/assets/story/a11-s.webp",
+   "bigKb": 188.0,
+   "smallKb": 47.7
+  },
+  {
+   "index": 12,
+   "title": "12_夜间露营与地下工厂_剖面备选",
+   "big": "/assets/story/a12.webp",
+   "small": "/assets/story/a12-s.webp",
+   "bigKb": 292.3,
+   "smallKb": 68.0
+  }
+ ]
+}

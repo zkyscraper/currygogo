@@ -1,0 +1,22 @@
+[Unit]
+Description=Creeper Factory channel (polling message channel)
+After=network.target
+
+[Service]
+Type=simple
+User=creeper
+Group=creeper
+WorkingDirectory=/opt/creeper-channel
+EnvironmentFile=/etc/creeper-channel.env
+ExecStart=/usr/bin/node /opt/creeper-channel/server.js
+Restart=always
+RestartSec=3
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/creeper-channel/data
+
+[Install]
+WantedBy=multi-user.target

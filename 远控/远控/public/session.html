@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>远程会话 · 曜阳远控</title>
+    <meta name="theme-color" content="#05080f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/session.css" />
+  </head>
+  <body class="session-body">
+    <div class="session-app" id="sessionApp">
+      <header class="session-bar">
+        <div class="session-left">
+          <a class="session-brand" href="/" title="结束并返回首页" aria-label="曜阳远控首页">
+            <img src="/favicon.svg" alt="" width="28" height="28" />
+          </a>
+          <div class="session-divider"></div>
+          <div class="session-device">
+            <span class="presence connecting" id="presence"><i></i></span>
+            <div class="session-device-text">
+              <strong id="deviceName">正在连接…</strong>
+              <span id="deviceMeta">等待主机端响应</span>
+            </div>
+          </div>
+          <span class="session-timer" id="sessionTimer">00:00</span>
+        </div>
+
+        <div class="session-metrics" id="sessionMetrics">
+          <div class="metric" title="端到端往返延迟">
+            <span class="metric-value"><b id="metricLatency">--</b><small>ms</small></span>
+            <span class="metric-label">延迟</span>
+          </div>
+          <div class="metric" title="主机端实际发送帧率">
+            <span class="metric-value"><b id="metricFps">--</b><small>fps</small></span>
+            <span class="metric-label">帧率</span>
+          </div>
+          <div class="metric" title="主机端上行码率">
+            <span class="metric-value"><b id="metricRate">--</b><small>Mbps</small></span>
+            <span class="metric-label">码率</span>
+          </div>
+        </div>
+
+        <div class="session-actions">
+          <label class="select-wrap" title="画质预设">
+            <span>画质</span>
+            <select id="qualityPreset" aria-label="画质预设">
+              <option value="hd">高清</option>
+              <option value="balanced" selected>均衡</option>
+              <option value="smooth">流畅</option>
+              <option value="saver">省流</option>
+            </select>
+          </label>
+          <label class="select-wrap monitor-wrap" title="切换显示器">
+            <span>屏幕</span>
+            <select id="monitorSelect" aria-label="切换显示器">
+              <option value="0">1</option>
+            </select>
+          </label>
+          <div class="action-divider"></div>
+          <button class="icon-btn" id="clipboardBtn" title="剪贴板" aria-label="打开剪贴板">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <rect x="7" y="4" width="10" height="17" rx="2.2" />
+              <path d="M9.5 4.5V3h5v1.5M9.5 9h5M9.5 13h5M9.5 17h3" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="filesBtn" title="文件传输" aria-label="打开文件传输">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M3 8.5A2.5 2.5 0 015.5 6H10l2 2.5h6.5A2.5 2.5 0 0121 11v6.5a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 17.5v-9z" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="icon-btn" id="fullscreenBtn" title="全屏 (F11)" aria-label="切换全屏">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button class="disconnect-btn" id="disconnectBtn" aria-label="断开远程会话">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3v8M6.4 6.4a8 8 0 1011.2 0" stroke-linecap="round" />
+            </svg>
+            断开
+          </button>
+        </div>
+      </header>
+
+      <div class="session-main">
+        <div class="stage" id="stage">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <canvas id="screen" tabindex="0" aria-label="远程桌面画面。点击以捕获键盘，按 Esc 释放。"></canvas>
+
+          <div class="remote-cursor" id="remoteCursor" aria-hidden="true">
+            <svg viewBox="0 0 20 24" fill="none">
+              <path d="M2 1.5l15 10.2-6.6 1.3-3.2 7.6L2 1.5z" fill="#fff" stroke="#0a0d14" stroke-width="1.2" />
+            </svg>
+          </div>
+
+          <div class="stage-toast" id="stageToast" aria-live="polite"></div>
+
+          <div class="overlay" id="overlay">
+            <div class="overlay-card">
+              <div class="spinner-lg" id="overlaySpinner"></div>
+              <div class="overlay-icon" id="overlayIcon" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v6M12 16.5h.01" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h2 id="overlayTitle">正在建立远程会话</h2>
+              <p id="overlayText">正在校验设备身份与连接票据…</p>
+              <div class="overlay-actions" id="overlayActions"></div>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <div class="control-status" id="controlStatus">
+              <span class="control-dot"></span>
+              <span id="controlStatusText">等待画面</span>
+            </div>
+            <div class="keyboard-badge" id="keyboardBadge" hidden>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="5" width="16" height="10" rx="2" />
+                <path d="M5 8h.01M8 8h.01M11 8h.01M14 8h.01M6 11.5h8" stroke-linecap="round" />
+              </svg>
+              键盘已捕获 · Esc 释放
+            </div>
+            <button class="click-capture" id="clickCapture" hidden>点击画面开始控制</button>
+          </div>
+        </div>
+
+        <aside class="side-panel" id="sidePanel" hidden aria-label="会话工具面板">
+          <div class="panel-tabs">
+            <button class="panel-tab active" data-panel="files" type="button">文件</button>
+            <button class="panel-tab" data-panel="clipboard" type="button">剪贴板</button>
+            <button class="panel-tab" data-panel="info" type="button">信息</button>
+            <button class="panel-close" id="panelClose" type="button" aria-label="关闭面板">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <section class="panel-view" data-panel-view="files">
+            <div class="panel-head">
+              <div>
+                <h2>文件传输</h2>
+                <p id="sharedRoot">与远端共享文件夹互传文件</p>
+              </div>
+              <button class="panel-icon-btn" id="refreshFiles" title="刷新文件列表" aria-label="刷新文件列表">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M16 10a6 6 0 11-1.8-4.3M16 3v3.5h-3.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="breadcrumb" id="breadcrumb"></div>
+
+            <div class="dropzone" id="dropzone">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 16V4M7.5 8.5L12 4l4.5 4.5M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>拖拽文件到这里，或 <button id="chooseFiles" type="button">选择文件</button></span>
+              <small>上传到远端共享文件夹</small>
+              <input id="fileInput" type="file" multiple hidden />
+            </div>
+
+            <div class="transfers" id="transfers" hidden></div>
+
+            <div class="file-list" id="fileList"></div>
+          </section>
+
+          <section class="panel-view" data-panel-view="clipboard" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>剪贴板</h2>
+                <p>在浏览器与远端之间同步文字</p>
+              </div>
+            </div>
+
+            <label class="panel-label" for="clipboardText">远端剪贴板</label>
+            <textarea
+              class="panel-textarea"
+              id="clipboardText"
+              rows="6"
+              spellcheck="false"
+              placeholder="远端复制的文字会出现在这里，也可以在这里输入后发送到远端…"
+            ></textarea>
+            <div class="panel-actions">
+              <button class="btn btn-primary btn-sm" id="sendClipboard" type="button">发送到远端</button>
+              <button class="btn btn-ghost btn-sm" id="readLocalClipboard" type="button">读取本机</button>
+            </div>
+            <label class="check panel-check">
+              <input type="checkbox" id="autoClipboard" />
+              <span>自动写入本机剪贴板（需要浏览器授权）</span>
+            </label>
+
+            <div class="panel-divider"></div>
+
+            <label class="panel-label" for="textInput">输入文字到远端</label>
+            <textarea
+              class="panel-textarea"
+              id="textInput"
+              rows="3"
+              spellcheck="false"
+              placeholder="适合输入中文、长文本或特殊字符…"
+            ></textarea>
+            <div class="panel-actions">
+              <button class="btn btn-ghost btn-sm" id="sendText" type="button">
+                逐字输入
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <p class="panel-hint">文字以 Unicode 直接注入，不经过剪贴板，可输入中文。</p>
+          </section>
+
+          <section class="panel-view" data-panel-view="info" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>连接信息</h2>
+                <p>本次会话的实时参数</p>
+              </div>
+            </div>
+            <dl class="info-list">
+              <div><dt>会话 ID</dt><dd id="infoSession">--</dd></div>
+              <div><dt>设备号</dt><dd id="infoDevice">--</dd></div>
+              <div><dt>服务器</dt><dd id="infoServer">--</dd></div>
+              <div><dt>传输安全</dt><dd id="infoSecure">--</dd></div>
+              <div><dt>画面分辨率</dt><dd id="infoResolution">--</dd></div>
+              <div><dt>采集 / 编码</dt><dd id="infoTiming">--</dd></div>
+              <div><dt>会话流量</dt><dd id="infoTraffic">--</dd></div>
+              <div><dt>共享文件夹</dt><dd id="infoRoot">--</dd></div>
+            </dl>
+            <div class="info-note">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="10" cy="10" r="7.5" />
+                <path d="M10 6.2v4.3M10 13.8h.01" stroke-linecap="round" />
+              </svg>
+              会话断开后，主机端会在 60 秒内等待重连；控制端刷新页面可凭恢复令牌继续。
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="session-foot">
+        <div class="foot-hints">
+          <span><span class="kbd">Esc</span> 释放键盘</span>
+          <span><span class="kbd">F11</span> 全屏</span>
+          <span><span class="kbd">Ctrl</span><span class="kbd">Alt</span> 组合键可用</span>
+        </div>
+        <div class="foot-status">
+          <span class="foot-resolution" id="resolutionLabel">等待画面</span>
+          <span class="foot-sep"></span>
+          <span class="foot-quality" id="qualityLabel">均衡画质</span>
+          <span class="foot-sep"></span>
+          <span class="connection-state connecting" id="connectionState">
+            <i></i>
+            <span id="connectionLabel">正在连接</span>
+          </span>
+        </div>
+      </footer>
+    </div>
+
+    <div class="modal-backdrop" id="disconnectModal" role="dialog" aria-modal="true" aria-labelledby="disconnectTitle">
+      <div class="modal">
+        <h3 id="disconnectTitle">结束这次远程会话？</h3>
+        <p>远端不会锁屏，主机端会继续运行并等待下一次连接。</p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="cancelDisconnect" type="button">继续控制</button>
+          <button class="btn btn-danger" id="confirmDisconnect" type="button">结束会话</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.5" />
+        <path d="M10 6.5v4M10 13.5h.01" stroke-linecap="round" />
+      </svg>
+      <span id="toastText"></span>
+    </div>
+
+    <script src="/js/session.js"></script>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+{
+  "device": "474809783",
+  "at": "2026-11-24T13:45:12.507Z",
+  "results": [
+    {
+      "id": "A1",
+      "title": "健康检查接口返回服务与在线设备状态",
+      "status": "PASS",
+      "ms": 11
+    },
+    {
+      "id": "A2",
+      "title": "落地页与会话页可访问且带安全响应头",
+      "status": "PASS",
+      "ms": 4
+    },
+    {
+      "id": "A3",
+      "title": "主机端下载支持 HEAD/GET 且是有效 PE 文件",
+      "status": "PASS",
+      "ms": 4
+    },
+    {
+      "id": "A4",
+      "title": "连接接口校验设备号与密码格式",
+      "status": "PASS",
+      "ms": 4
+    },
+    {
+      "id": "A5",
+      "title": "错误密码与不存在设备返回同一套模糊错误",
+      "status": "PASS",
+      "ms": 54
+    },
+    {
+      "id": "A6",
+      "title": "控制端密码失败达到阈值后被限流",
+      "status": "PASS",
+      "ms": 157
+    },
+    {
+      "id": "A7",
+      "title": "静态服务器阻止目录穿越",
+      "status": "PASS",
+      "ms": 0
+    },
+    {
+      "id": "A8",
+      "title": "不支持的 HTTP 方法被拒绝",
+      "status": "PASS",
+      "ms": 1
+    },
+    {
+      "id": "A9",
+      "title": "跨站 Origin 的 WebSocket 被拒绝",
+      "status": "PASS",
+      "ms": 3
+    },
+    {
+      "id": "A10",
+      "title": "会话与鉴权事件写入审计日志",
+      "status": "PASS",
+      "ms": 684
+    },
+    {
+      "id": "B11",
+      "title": "伪造连接票据被拒绝",
+      "status": "PASS",
+      "ms": 250
+    },
+    {
+      "id": "B12",
+      "title": "有效票据建立会话且只能使用一次",
+      "status": "PASS",
+      "ms": 778
+    },
+    {
+      "id": "B13",
+      "title": "同一设备第二个控制端被拒绝",
+      "status": "PASS",
+      "ms": 563
+    },
+    {
+      "id": "B14",
+      "title": "首帧包含合法 JPEG 与正确尺寸",
+      "status": "PASS",
+      "ms": 327
+    },
+    {
+      "id": "B15",
+      "title": "显示器列表与实时统计字段完整",
+      "status": "PASS",
+      "ms": 2362
+    },
+    {
+      "id": "B16",
+      "title": "Ping/Pong 往返延迟可测",
+      "status": "PASS",
+      "ms": 280
+    },
+    {
+      "id": "B17",
+      "title": "画质预设可改变实际传输分辨率",
+      "status": "PASS",
+      "ms": 375
+    },
+    {
+      "id": "B18",
+      "title": "控制端掉线后可用恢复令牌继续会话",
+      "status": "PASS",
+      "ms": 1029
+    },
+    {
+      "id": "C19",
+      "title": "鼠标移动坐标映射准确",
+      "status": "PASS",
+      "ms": 967
+    },
+    {
+      "id": "C20",
+      "title": "中文 Unicode 输入与组合键可用",
+      "status": "PASS",
+      "ms": 9049
+    },
+    {
+      "id": "C21",
+      "title": "剪贴板主机与浏览器双向同步",
+      "status": "PASS",
+      "ms": 2294
+    },
+    {
+      "id": "C22",
+      "title": "共享目录文件列表可读取",
+      "status": "PASS",
+      "ms": 282
+    },
+    {
+      "id": "C23",
+      "title": "文件上传后落盘内容一致",
+      "status": "PASS",
+      "ms": 297
+    },
+    {
+      "id": "C24",
+      "title": "文件下载字节完整",
+      "status": "PASS",
+      "ms": 279
+    },
+    {
+      "id": "C25",
+      "title": "文件接口阻止越权目录访问",
+      "status": "PASS",
+      "ms": 280
+    },
+    {
+      "id": "C26",
+      "title": "上传字节数不符时拒绝并清理文件",
+      "status": "PASS",
+      "ms": 280
+    },
+    {
+      "id": "D27",
+      "title": "主机端重启后 60 秒内自动恢复会话",
+      "status": "PASS",
+      "ms": 1431
+    },
+    {
+      "id": "D28",
+      "title": "浏览器端完成连接、画面与工具栏操作",
+      "status": "PASS",
+      "ms": 4430
+    },
+    {
+      "id": "D29",
+      "title": "浏览器端文件/剪贴板面板与断开确认可用",
+      "status": "PASS",
+      "ms": 3360
+    },
+    {
+      "id": "D30",
+      "title": "手机视口下落地页无横向溢出",
+      "status": "PASS",
+      "ms": 736
+    }
+  ]
+}

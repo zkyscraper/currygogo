@@ -1,0 +1,26 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationStyle": "custom",
+				"app-plus": {
+					"titleNView": false,
+					"bounce": "none",
+					"scrollIndicator": "none",
+					"background": "#f7f4ee"
+				}
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationStyle": "custom",
+		"backgroundColor": "#f7f4ee",
+		"backgroundTextStyle": "dark",
+		"navigationBar": {
+			"backgroundColor": "#f7f4ee",
+			"titleColor": "#3f3a33",
+			"titleText": "苦力狗工厂"
+		}
+	}
+}

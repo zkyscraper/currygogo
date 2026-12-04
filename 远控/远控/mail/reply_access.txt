@@ -1,0 +1,26 @@
+周老师：
+
+不用先买服务器。现在这台电脑上的平台已经在跑，分三种情况：
+
+1. 同一局域网/同一台电脑（现在就能用）
+   浏览器打开 http://192.168.0.109:8687
+   本机用 http://127.0.0.1:8687
+   账号 admin / admin123。
+   如果打不开，通常是 Windows 防火墙没放行 8687，命令我写在 platform/DEPLOY-ACCESS.md。
+
+2. 你不在同一局域网（需要内网穿透）
+   推荐先用 Cloudflare 临时隧道：下载 cloudflared.exe，运行
+   `cloudflared.exe tunnel --url http://127.0.0.1:8687`
+   会得到一个 https://xxxx.trycloudflare.com 的临时地址，直接发给你就能登录；不用注册、不用买服务器，但关掉窗口就失效。
+   也可以用 Tailscale/ZeroTier 组私有网络，访问这台机器的 100.x.x.x:8687，更稳。
+   具体步骤和防火墙命令都在 platform/DEPLOY-ACCESS.md。
+
+3. 长期正式使用
+   再租一台 1 核 2G 的小服务器，Node 跑平台，Caddy/Nginx 反代 HTTPS；机房 Agent 主动外连，不需要公网 IP。现在这台机器适合先把第一台真机和 DSH 包装脚本跑通。
+
+安全上：公网访问前必须改掉默认密码和 CF_JOIN_KEY；不要直接把 8687 映射到公网。平台“管理 → 修改我的密码”已经可以改密码。
+
+如果你现在就要一个外网地址，回复“开隧道”，我先帮你把默认密码和 Join Key 换掉，再开一个临时 Cloudflare 隧道发给你。
+
+—— 苦力怕工厂
+2026-11-25

@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>苦力狗工厂 · 你下指令，机房开工</title>
+    <meta name="description" content="重型工作站留在机房：一句话派活，机器自己拆步骤、跑软件、出文件；人在手机上看得见画面、随时接管、关键处拍板。" />
+    <meta name="theme-color" content="#f2f0ea" />
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/icon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/icon-192.png" />
+    <link rel="stylesheet" href="/css/app.css?v=20261204-1" />
+  </head>
+  <body>
+    <div class="login-screen landing" id="loginScreen">
+      <div class="landing-bg" aria-hidden="true">
+        <div class="landing-moon"></div>
+        <div class="landing-grain"></div>
+      </div>
+
+      <header class="landing-nav">
+        <span class="landing-mark">
+          <img src="/assets/icons/icon-64.png" alt="" width="30" height="30" />
+          <b>苦力狗工厂</b>
+        </span>
+        <nav class="landing-actions">
+          <button type="button" class="landing-btn" id="landingLoginBtn">登录</button>
+          <a class="landing-btn" href="/downloads/app-latest.apk" download>下载 APK</a>
+          <a class="landing-btn solid" href="/downloads/bridge-setup.zip" download>下载桥接</a>
+        </nav>
+      </header>
+
+      <main class="landing-main">
+        <section class="landing-hero">
+          <img class="landing-hero-logo" src="/assets/brand/mascot.png" alt="苦力狗工厂" />
+          <p class="landing-kicker">KULI DOG FACTORY<br />REMOTE WORKFORCE · 机房在运转，人不必在场</p>
+          <h1>你下指令<br />机房开工</h1>
+          <p class="landing-lede">
+            渲染机、播控机、带加密狗的工作站，全部留在机房。人带着手机就能派活、看画面、做验收——
+            机器自己拆步骤、跑软件、出文件，干到关键处停下来等你拍板。
+          </p>
+          <ul class="landing-chips" aria-label="适用场景">
+            <li>建模</li>
+            <li>渲染</li>
+            <li>合成</li>
+            <li>UE 打包</li>
+            <li>展厅联调</li>
+            <li>现场救场</li>
+          </ul>
+          <div class="landing-cta">
+            <button type="button" class="landing-btn solid" id="landingLoginBtn2">进入工作区</button>
+            <a class="landing-btn" href="/downloads/app-latest.apk" download>
+              <span>下载 Android APK</span><small>手机端 · 派活与验收</small>
+            </a>
+            <a class="landing-btn" href="/downloads/bridge-setup.zip" download>
+              <span>下载工作站桥接</span><small>让机房机器入列</small>
+            </a>
+          </div>
+        </section>
+
+        <section class="landing-chapters" aria-label="项目介绍">
+          <article class="landing-chapter">
+            <span class="landing-num">01</span>
+            <h2>机器留在机房</h2>
+            <p>渲染机、播控机、带加密狗的工作站都不用搬。装上桥接，它们就是你的工班。</p>
+          </article>
+          <article class="landing-chapter">
+            <span class="landing-num">02</span>
+            <h2>一句话就是派活</h2>
+            <p>@一台机器说清要什么，它自己拆步骤、跑软件、出文件，一轮接一轮往下推。</p>
+          </article>
+          <article class="landing-chapter">
+            <span class="landing-num">03</span>
+            <h2>人不在场，也看得见</h2>
+            <p>进度、画面、异常实时推到你手机上；关键帧、录屏、成片直接在聊天里看。</p>
+          </article>
+          <article class="landing-chapter">
+            <span class="landing-num">04</span>
+            <h2>能接管，也能回查</h2>
+            <p>任何一步可暂停、改派、重跑；谁在什么时候动了什么，全程留痕。</p>
+          </article>
+        </section>
+
+
+        <section class="landing-story" aria-label="故事分镜">
+          <div class="story-head">
+            <span class="mono-label">STORYBOARD · 12 FRAMES</span>
+            <h2>一条指令，从草原到地下工厂</h2>
+            <p>人在草原上动动手指，地下的机房就开始运砖。点开任意一帧看大图。</p>
+          </div>
+          <div class="story-track">
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m01.webp" data-caption="草原自驾 · 主角独自思考">
+              <img src="/assets/story/m01-s.webp" alt="草原自驾 · 主角独自思考" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">01</span>草原自驾 · 主角独自思考</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m02.webp" data-caption="02 · 草原手机下达任务">
+              <img src="/assets/story/m02-s.webp" alt="02 · 草原手机下达任务" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">02</span>02 · 草原手机下达任务</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m03.webp" data-caption="03 · 切换至地下工厂入口">
+              <img src="/assets/story/m03-s.webp" alt="03 · 切换至地下工厂入口" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">03</span>03 · 切换至地下工厂入口</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m04.webp" data-caption="工作犬收到任务 · 继续敲键盘">
+              <img src="/assets/story/m04-s.webp" alt="工作犬收到任务 · 继续敲键盘" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">04</span>工作犬收到任务 · 继续敲键盘</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m05.webp" data-caption="大型电脑车间 · 各岗位同时工作">
+              <img src="/assets/story/m05-s.webp" alt="大型电脑车间 · 各岗位同时工作" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">05</span>大型电脑车间 · 各岗位同时工作</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m06.webp" data-caption="创作中枢 · 建模动画剪辑并行">
+              <img src="/assets/story/m06-s.webp" alt="创作中枢 · 建模动画剪辑并行" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">06</span>创作中枢 · 建模动画剪辑并行</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m07.webp" data-caption="工厂完工 · 展厅成片预览">
+              <img src="/assets/story/m07-s.webp" alt="工厂完工 · 展厅成片预览" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">07</span>工厂完工 · 展厅成片预览</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m08.webp" data-caption="工厂完工 · 全景成果复核">
+              <img src="/assets/story/m08-s.webp" alt="工厂完工 · 全景成果复核" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">08</span>工厂完工 · 全景成果复核</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m09.webp" data-caption="主角远程收到成片 · 查看完成状态">
+              <img src="/assets/story/m09-s.webp" alt="主角远程收到成片 · 查看完成状态" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">09</span>主角远程收到成片 · 查看完成状态</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m10.webp" data-caption="主角远程验收 · 点击确认">
+              <img src="/assets/story/m10-s.webp" alt="主角远程验收 · 点击确认" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">10</span>主角远程验收 · 点击确认</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m11.webp" data-caption="验收后 · 主角继续享受草原夕阳">
+              <img src="/assets/story/m11-s.webp" alt="验收后 · 主角继续享受草原夕阳" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">11</span>验收后 · 主角继续享受草原夕阳</figcaption>
+          </figure>
+          <figure class="story-frame">
+            <button type="button" class="story-shot" data-full="/assets/story/m12.webp" data-caption="结尾 · 人类睡觉苦力狗继续工作">
+              <img src="/assets/story/m12-s.webp" alt="结尾 · 人类睡觉苦力狗继续工作" loading="lazy" decoding="async" width="640" height="360" />
+            </button>
+            <figcaption><span class="story-index">12</span>结尾 · 人类睡觉苦力狗继续工作</figcaption>
+          </figure>
+          </div>
+          <details class="story-more">
+            <summary>备选镜头 · 另外 12 帧</summary>
+            <div class="story-grid">
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a01.webp" data-caption="草原手机下单 · 背面机位">
+                  <img src="/assets/story/a01-s.webp" alt="草原手机下单 · 背面机位" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">01</span>草原手机下单 · 背面机位</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a02.webp" data-caption="草原手机操作 · 侧后机位">
+                  <img src="/assets/story/a02-s.webp" alt="草原手机操作 · 侧后机位" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">02</span>草原手机操作 · 侧后机位</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a03.webp" data-caption="草原露营 · 远程查看手机">
+                  <img src="/assets/story/a03-s.webp" alt="草原露营 · 远程查看手机" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">03</span>草原露营 · 远程查看手机</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a04.webp" data-caption="电脑车间 · 密集工位近景">
+                  <img src="/assets/story/a04-s.webp" alt="电脑车间 · 密集工位近景" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">04</span>电脑车间 · 密集工位近景</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a05.webp" data-caption="电脑车间 · 多岗位全景">
+                  <img src="/assets/story/a05-s.webp" alt="电脑车间 · 多岗位全景" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">05</span>电脑车间 · 多岗位全景</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a06.webp" data-caption="电脑车间 · 高位鸟瞰">
+                  <img src="/assets/story/a06-s.webp" alt="电脑车间 · 高位鸟瞰" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">06</span>电脑车间 · 高位鸟瞰</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a07.webp" data-caption="展厅成片 · 工作犬电脑前检查">
+                  <img src="/assets/story/a07-s.webp" alt="展厅成片 · 工作犬电脑前检查" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">07</span>展厅成片 · 工作犬电脑前检查</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a08.webp" data-caption="展厅成片 · 大型显示器另一机位">
+                  <img src="/assets/story/a08-s.webp" alt="展厅成片 · 大型显示器另一机位" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">08</span>展厅成片 · 大型显示器另一机位</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a09.webp" data-caption="草原远程查看成果 · 笔记本版">
+                  <img src="/assets/story/a09-s.webp" alt="草原远程查看成果 · 笔记本版" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">09</span>草原远程查看成果 · 笔记本版</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a10.webp" data-caption="草原远程验收 · 展馆外观版">
+                  <img src="/assets/story/a10-s.webp" alt="草原远程验收 · 展馆外观版" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">10</span>草原远程验收 · 展馆外观版</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a11.webp" data-caption="验收通过 · 笔记本绿色确认版">
+                  <img src="/assets/story/a11-s.webp" alt="验收通过 · 笔记本绿色确认版" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">11</span>验收通过 · 笔记本绿色确认版</figcaption>
+              </figure>
+              <figure class="story-frame alt">
+                <button type="button" class="story-shot" data-full="/assets/story/a12.webp" data-caption="夜间露营与地下工厂 · 剖面备选">
+                  <img src="/assets/story/a12-s.webp" alt="夜间露营与地下工厂 · 剖面备选" loading="lazy" decoding="async" width="640" height="360" />
+                </button>
+                <figcaption><span class="story-index">12</span>夜间露营与地下工厂 · 剖面备选</figcaption>
+              </figure>
+            </div>
+          </details>
+        </section>
+
+        <section class="landing-quote">
+          <blockquote>“苦力归机器，判断归人。”</blockquote>
+          <p>苦力狗工厂 · 内部试用版 · 数据保存在自有服务器</p>
+        </section>
+      </main>
+
+
+      <div class="story-lightbox" id="storyLightbox" hidden>
+        <button type="button" class="story-close" id="storyClose" aria-label="关闭">×</button>
+        <img id="storyBig" alt="" />
+        <p id="storyCaption"></p>
+      </div>
+
+      <footer class="landing-foot">
+        <span>KULI DOG FACTORY</span>
+        <span>pm.currygogo.top</span>
+      </footer>
+
+      <div class="landing-login" id="landingLogin" hidden>
+        <div class="landing-login-card">
+          <button type="button" class="landing-login-close" id="landingLoginClose" aria-label="关闭">×</button>
+          <div class="login-card-head">
+            <img src="/assets/brand/badge.png" alt="" width="34" height="34" />
+            <div>
+              <strong>苦力狗工厂</strong>
+              <span>KULI DOG FACTORY</span>
+            </div>
+          </div>
+          <h2>登录工作区</h2>
+          <p class="login-sub">使用账号密码进入。数据保存在这台服务器。</p>
+          <form id="loginForm">
+            <label for="loginUser">账号</label>
+            <input id="loginUser" name="username" autocomplete="username" required />
+            <label for="loginPass">密码</label>
+            <input id="loginPass" name="password" type="password" autocomplete="current-password" required />
+            <button type="submit" class="btn btn-primary btn-block" id="loginBtn">进入工作区</button>
+            <p class="form-error" id="loginError" role="alert"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="app" id="app" hidden>
+      <div class="net-banner" id="netBanner" hidden>
+        <span class="net-dot"></span>
+        <span id="netBannerText">网络断开，正在重连…</span>
+      </div>
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" /></svg>
+        </button>
+        <span class="topbar-project" id="topProjectName"></span>
+        <div class="topbar-actions">
+          <button class="topbar-members" id="topMembers" type="button" hidden></button>
+          <button class="icon-btn topbar-action" id="topProjectSettings" type="button" title="项目设置" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round" /></svg>
+          </button>
+
+          <span class="online-pill" id="onlinePill"><i class="dot"></i><span id="onlineText">0 台在线</span></span>
+        </div>
+      </header>
+
+      <div class="shell">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-mobile-head">
+            <span>工作区菜单</span>
+            <button class="icon-btn" type="button" id="sidebarClose" aria-label="关闭菜单">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+            </button>
+          </div>
+          <nav class="main-nav" aria-label="主导航">
+            <button class="nav-item" data-view="nodes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="6" rx="1.6" /><rect x="3" y="14" width="18" height="6" rx="1.6" /><path d="M7 7h.01M7 17h.01" stroke-linecap="round" /></svg>
+              工作站
+            </button>
+            <button class="nav-item" data-view="settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round" /></svg>
+              设置
+            </button>
+          </nav>
+
+          <div class="side-block">
+            <div class="side-heading"><span>项目</span><span class="side-count" id="roomCount" title="项目总数（不含已归档）">0</span><button class="side-link" id="showArchivedBtn" type="button" title="查看已归档的项目">归档</button><button class="side-add" id="newProjectBtn" title="新建项目" aria-label="新建项目">+</button></div>
+            <div class="side-search"><input id="projectSearch" placeholder="搜索项目" /></div>
+            <div class="room-list" id="roomList"></div>
+            <button class="side-new-project" id="newProjectInlineBtn" type="button">
+              <span class="plus">＋</span>新建项目
+            </button>
+          </div>
+
+          <div class="side-block">
+            <div class="side-heading"><span>在线工作站</span><a href="#" data-view="nodes" class="side-link">全部</a></div>
+            <div class="node-mini-list" id="nodeMini"></div>
+          </div>
+
+
+          <div class="sidebar-footer">
+            <span class="dot online"></span>
+            <span>调度中心运行中</span>
+            <span class="mono-label">v0.1</span>
+          </div>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+        <main class="main" id="main">
+          <div class="project-bar" id="projectBar" hidden></div>
+          <div id="view" class="view"></div>
+        </main>
+      </div>
+    </div>
+
+    <aside class="drawer" id="taskDrawer" hidden aria-label="任务详情">
+      <div class="drawer-head">
+        <div><span class="mono-label">TASK DETAIL</span><h2 id="drawerTitle">任务</h2></div>
+        <button class="icon-btn" id="drawerClose" aria-label="关闭任务详情">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot" hidden></div>
+    </aside>
+
+    <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle" hidden>
+      <form class="modal task-form" id="taskForm">
+        <div class="modal-head">
+          <div><span class="mono-label">NEW TASK</span><h2 id="taskModalTitle">下发新任务</h2></div>
+          <button type="button" class="icon-btn" id="taskModalClose" aria-label="关闭">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <label for="taskTitle">任务标题</label>
+        <input id="taskTitle" maxlength="100" placeholder="例如：把角色模型导出 FBX 并渲染三视图" required />
+        <label for="taskDesc">补充描述</label>
+        <textarea id="taskDesc" rows="3" placeholder="输入参数、输入文件路径、验收标准…"></textarea>
+        <label for="taskTemplate">行业模板</label>
+        <select id="taskTemplate"></select>
+        <p class="template-note" id="templateNote">选择模板可自动带入交付物、能力标签和验收口径。</p>
+        <div class="form-grid">
+          <div>
+            <label for="taskRoom">发到项目</label>
+            <select id="taskRoom"></select>
+          </div>
+          <div>
+            <label for="taskPriority">优先级</label>
+            <select id="taskPriority">
+              <option value="normal">普通</option>
+              <option value="high">高</option>
+              <option value="low">低</option>
+            </select>
+          </div>
+        </div>
+        <label for="taskMode">执行方式</label>
+        <select id="taskMode">
+          <option value="auto">按能力标签自动匹配空闲工作站</option>
+          <option value="node">指定工作站</option>
+          <option value="human">分配给人</option>
+        </select>
+        <div class="form-grid mode-node" hidden>
+          <div>
+            <label for="taskNode">工作站</label>
+            <select id="taskNode"></select>
+          </div>
+          <div>
+            <label for="taskCaps">能力标签（逗号分隔）</label>
+            <input id="taskCaps" placeholder="blender,render" />
+          </div>
+        </div>
+        <div class="form-grid mode-human" hidden>
+          <div>
+            <label for="taskHuman">成员</label>
+            <select id="taskHuman"></select>
+          </div>
+        </div>
+        <div class="form-grid mode-auto" hidden>
+          <div>
+            <label for="taskAutoCaps">需要的能力标签</label>
+            <input id="taskAutoCaps" placeholder="blender,render（留空则匹配任一空闲工作站）" />
+          </div>
+        </div>
+        <label>参考素材（图片 / 视频 / 文本 / 压缩包，可拖入或粘贴）</label>
+        <div class="attach-picker attach-drop" id="taskAttachDrop">
+          <span class="attach-drop-hint">把参考素材拖到这里，或直接粘贴</span>
+          <div class="attach-list" id="taskAttachList"></div>
+        </div>
+        <label for="taskDue">截止时间</label>
+        <input id="taskDue" type="datetime-local" />
+        <p class="form-error" id="taskError" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="taskCancel">取消</button>
+          <button type="submit" class="btn btn-primary" id="taskSubmit">下发任务</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+      <form class="modal" id="projectForm">
+        <div class="modal-head">
+          <div><span class="mono-label">NEW PROJECT</span><h2 id="projectModalTitle">新建项目</h2></div>
+          <button type="button" class="icon-btn" id="projectModalClose" aria-label="关闭">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <label for="projectName">项目名</label>
+        <input id="projectName" maxlength="40" placeholder="例如：P21 环幕鱼缸" required />
+        <label for="projectDesc">项目说明</label>
+        <textarea id="projectDesc" rows="2" placeholder="这条群聊线做什么、交付什么"></textarea>
+        <label for="projectWorkspaceNode">负责人</label>
+        <select id="projectWorkspaceNode">
+          <option value="">先选择一台工作站</option>
+        </select>
+        <p class="form-hint">这个项目的聊天和新建任务默认交给这台电脑；它离线时不会自动换机。</p>
+        <label for="projectWorkspace">工作区路径（目标电脑上）</label>
+        <div class="workspace-row">
+          <input id="projectWorkspace" maxlength="300" placeholder="先选目标电脑，再点「浏览…」" disabled />
+          <button type="button" class="btn btn-ghost btn-sm" data-folder-picker="projectWorkspace" disabled>浏览…</button>
+        </div>
+        <p class="form-hint">留空 = 任务在哪台电脑跑，就在那台电脑的 &lt;桥接目录&gt;\workspaces\&lt;项目ID&gt; 建工作区；填相对名（如 大航海1632）= 每台电脑各自的 workspaces 下同名目录；填绝对路径（D:\…）= 只对拥有该路径的那台电脑有效。目录不存在会自动创建。</p>
+        <p class="form-hint">每个项目自动获得一条独立群聊线，消息、任务、参考素材互不串线。</p>
+        <p class="form-error" id="projectError" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="projectCancel">取消</button>
+          <button type="submit" class="btn btn-primary" id="projectSubmit">创建项目</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-backdrop" id="projectMembersModal" role="dialog" aria-modal="true" aria-labelledby="projectMembersTitle" hidden>
+      <div class="modal members-modal">
+        <div class="modal-head">
+          <div><span class="mono-label">PROJECT SETTINGS</span><h2 id="projectMembersTitle">项目设置</h2></div>
+          <button type="button" class="icon-btn" id="projectMembersClose" aria-label="关闭">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <div class="pm-tabs" role="tablist">
+          <button type="button" class="pm-tab active" data-pm-tab="members">成员与 AI</button>
+          <button type="button" class="pm-tab" data-pm-tab="settings">设置</button>
+          <button type="button" class="pm-tab" data-pm-tab="automation">自动化</button>
+          <button type="button" class="pm-tab" data-pm-tab="advanced">进阶</button>
+        </div>
+
+        <div class="pm-panel" data-pm-panel="members">
+          <h3 class="pm-sub">主理人（AI）</h3>
+          <div class="ai-owner-list" id="projectAiOwners"></div>
+          <h3 class="pm-sub">项目成员</h3>
+          <div class="member-list" id="projectMemberList"></div>
+          <label for="projectMemberSelect">添加已加入团队的成员</label>
+          <div class="member-add-row">
+            <select id="projectMemberSelect"></select>
+            <button class="btn btn-ghost btn-sm" type="button" id="projectAddMember">添加</button>
+          </div>
+          <div class="invite-box">
+            <div class="invite-box-row">
+              <div class="invite-box-copy">
+                <h3>邀请外部人员</h3>
+                <p>生成一次性链接，7 天内有效；对方打开后注册或登录即可加入这个项目。</p>
+              </div>
+              <button class="btn btn-primary btn-sm" type="button" id="projectInviteBtn">生成邀请链接</button>
+            </div>
+            <div class="invite-result" id="projectInviteResult" hidden>
+              <input id="projectInviteUrl" readonly placeholder="邀请链接" />
+              <button class="btn btn-ghost btn-sm" type="button" id="projectInviteCopy">复制</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pm-panel" data-pm-panel="settings" hidden>
+          <div class="project-settings-box">
+            <section class="settings-section">
+              <h2>基本信息</h2>
+              <label class="project-setting-row"><span>项目名称</span><input id="projectSettingsName" maxlength="40" /></label>
+              <label class="project-setting-row"><span>项目描述</span><input id="projectSettingsDesc" maxlength="240" placeholder="一句话说明这个项目在做什么" /></label>
+            </section>
+            <section class="settings-section">
+              <h2>执行位置</h2>
+              <label class="project-setting-row"><span>主理人</span><select id="projectSettingsWorkspaceNode"><option value="">先选择一台工作站</option></select></label>
+              <p class="form-hint">主理人是这个项目唯一的执行机器，工作区就在它上面；更换主理人需要先做数据交接，可 P2P 直传或手工拷贝后检查。</p>
+              <div class="project-setting-row workspace-row">
+                <span>工作区</span>
+                <div class="workspace-input-wrap">
+                  <input id="projectSettingsWorkspace" maxlength="300" placeholder="留空 = 用执行机器的默认目录" />
+                  <button type="button" class="btn btn-ghost btn-sm" data-folder-picker="projectSettingsWorkspace">浏览…</button>
+                </div>
+              </div>
+              <div class="workspace-current" id="projectWorkspaceCurrent"></div>
+            </section>
+            <section class="settings-section">
+              <h2>AI 回复</h2>
+              <label class="project-setting-row"><span>回复模式</span><select id="projectSettingsAiReply">
+                <option value="mention">只在 @数字人 或下任务时回复</option>
+                <option value="all">每条消息都回复（包括人类闲聊）</option>
+              </select></label>
+              <p class="form-hint">默认「只在 @ 时回复」：其他人之间的聊天只存档，不会触发 AI。需要 AI 参与连续对话时再切「每条都回复」。</p>
+            </section>
+            <section class="settings-section" id="projectTransferSection" hidden>
+              <h2>数据交接</h2>
+              <div id="projectTransferBox"></div>
+            </section>
+          </div>
+        </div>
+
+        <div class="pm-panel" data-pm-panel="automation" hidden>
+          <div class="automation-box" id="projectAutomationBox">
+            <label class="automation-toggle">
+              <input type="checkbox" id="projectReviewNotify" />
+              <span>任务进入「待验收」时通知创建者</span>
+            </label>
+            <label class="automation-toggle">
+              <input type="checkbox" id="projectFailureNotify" />
+              <span>任务执行失败时通知创建者</span>
+            </label>
+            <p class="form-hint">默认开启；关闭后不影响其他站内通知。</p>
+          </div>
+          <div class="automation-log-box" id="automationLogBox" hidden>
+            <div class="automation-log-head">
+              <h2>自动化记录</h2>
+              <button class="btn btn-ghost btn-sm" type="button" id="automationLogExport">导出</button>
+            </div>
+            <div class="automation-log-list" id="automationLogList"></div>
+          </div>
+        </div>
+
+        <div class="pm-panel" data-pm-panel="advanced" hidden>
+          <div class="milestone-box">
+            <h2>里程碑</h2>
+            <div class="milestone-list" id="projectMilestoneList"></div>
+            <div class="milestone-add-row">
+              <input id="projectMilestoneName" maxlength="60" placeholder="添加里程碑，例如：一阶段验收" />
+              <input id="projectMilestoneDue" type="date" />
+              <button class="btn btn-ghost btn-sm" type="button" id="projectMilestoneAdd">添加</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="projectMilestoneCancel" hidden>取消</button>
+            </div>
+          </div>
+          <div class="field-box">
+            <h2>项目字段</h2>
+            <div class="field-list" id="projectFieldList"></div>
+            <div class="field-add-row">
+              <input id="projectFieldName" maxlength="30" placeholder="添加字段，例如：交付格式" />
+              <button class="btn btn-ghost btn-sm" type="button" id="projectFieldAdd">添加</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="projectFieldCancel" hidden>取消</button>
+            </div>
+          </div>
+          <section class="settings-section danger-zone">
+            <h2>危险操作</h2>
+            <p class="form-hint">归档后项目从侧栏隐藏；删除会连同任务、聊天和成果一起删除，不可恢复。</p>
+            <div class="project-settings-actions">
+              <button class="btn btn-ghost btn-sm" type="button" id="projectArchiveBtn">归档项目</button>
+              <button class="btn btn-danger btn-sm" type="button" id="projectDeleteBtn">删除项目</button>
+            </div>
+          </section>
+        </div>
+
+        <p class="form-error" id="projectMemberError" role="alert"></p>
+        <div class="settings-footer" id="projectSettingsFooter" hidden>
+          <button class="btn btn-ghost" type="button" id="projectSettingsCancel">取消</button>
+          <button class="btn btn-primary" type="button" id="projectSettingsSave">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="permissionModal" role="dialog" aria-modal="true" aria-labelledby="permissionTitle" hidden>
+      <div class="modal permission-modal">
+        <div class="modal-head">
+          <div><span class="mono-label">PERMISSION REQUIRED</span><h2 id="permissionTitle">工作站权限不足</h2></div>
+          <button type="button" class="icon-btn" id="permissionClose" aria-label="关闭">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <p class="form-hint" id="permissionSummary">任务没有产生交付物。平台没有切换到其他方案，也不会自动开全机权限。</p>
+        <pre class="permission-path" id="permissionPath"></pre>
+        <p class="permission-warning">只给这个任务目录补沙箱写权限；共享工作站不要开 <code>danger-full-access</code>。</p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" id="permissionCopy">复制目录</button>
+          <button class="btn btn-ghost" type="button" id="permissionGoTask">查看任务</button>
+          <button class="btn btn-primary" type="button" id="permissionDismiss">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="media-viewer" id="mediaViewer" hidden>
+      <button class="media-close" id="mediaClose" aria-label="关闭">×</button>
+      <div class="media-stage" id="mediaStage"></div>
+      <div class="media-caption" id="mediaCaption"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-dot"></span>
+      <span id="toastText"></span>
+    </div>
+
+    <script src="/js/uni.webview.js"></script>
+    <script src="/js/app.js?v=20261204-1">      // 首页故事分镜：点图看大图
+      const storyBox = document.getElementById('storyLightbox');
+      if (storyBox) {
+        const big = document.getElementById('storyBig');
+        const cap = document.getElementById('storyCaption');
+        const open = (url, text) => {
+          big.src = url;
+          big.alt = text || '';
+          cap.textContent = text || '';
+          storyBox.hidden = false;
+          document.body.style.overflow = 'hidden';
+        };
+        const close = () => {
+          storyBox.hidden = true;
+          big.src = '';
+          document.body.style.overflow = '';
+        };
+        document.querySelectorAll('.story-shot').forEach((btn) => {
+          btn.addEventListener('click', () => open(btn.dataset.full, btn.dataset.caption));
+        });
+        storyBox.addEventListener('click', (event) => {
+          if (event.target === storyBox || event.target.id === 'storyClose') close();
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && !storyBox.hidden) close();
+        });
+      }
+</script>
+  </body>
+</html>
+

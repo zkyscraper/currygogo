@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>项目邀请 · 苦力狗工厂</title>
+    <meta name="theme-color" content="#f2f0ea" />
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <link rel="stylesheet" href="/css/join.css" />
+    <link rel="stylesheet" href="/css/invite.css" />
+    <script src="/js/invite.js" defer></script>
+  </head>
+  <body class="join-page">
+    <header class="join-topbar">
+      <a class="brand" href="/" aria-label="苦力狗工厂">
+        <img src="/assets/brand/badge.png" alt="" width="30" height="30" />
+        <span class="brand-copy"><strong>苦力狗工厂</strong><span>PROJECT INVITE</span></span>
+      </a>
+      <a class="btn btn-ghost btn-sm" href="/">进入平台</a>
+    </header>
+
+    <main class="join-main">
+      <section class="panel join-card invite-card">
+        <span class="mono-label">PROJECT INVITE</span>
+        <h1 id="inviteProject">正在读取邀请…</h1>
+        <p class="invite-meta" id="inviteMeta"></p>
+        <p class="form-error" id="inviteError" hidden></p>
+
+        <div id="inviteLoggedIn" class="invite-block" hidden>
+          <p id="inviteUser" class="invite-sub"></p>
+          <button class="btn btn-primary" type="button" id="inviteJoin">加入项目</button>
+          <a class="btn btn-primary" id="inviteEnter" href="/" hidden>进入工作区</a>
+        </div>
+
+        <form id="inviteForm" class="invite-form" hidden>
+          <p class="invite-hint">
+            已有账号：填用户名和密码即可加入。新用户再填显示名，会自动创建一个只属于该项目的成员账号。
+          </p>
+          <label for="inviteName">显示名（新用户）</label>
+          <input id="inviteName" maxlength="24" autocomplete="name" />
+          <label for="inviteUsername">用户名</label>
+          <input id="inviteUsername" autocomplete="username" required />
+          <label for="invitePassword">密码</label>
+          <input id="invitePassword" type="password" autocomplete="current-password" minlength="6" required />
+          <button class="btn btn-primary" type="submit" id="inviteSubmit">加入项目</button>
+          <p class="invite-hint">邀请链接 7 天内有效、只能使用一次。加入后可在「个人设置」修改密码。</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="join-footer">
+      <span>苦力狗工厂 · DCC / 展厅工作站协同</span>
+      <a href="/">返回平台</a>
+    </footer>
+  </body>
+</html>

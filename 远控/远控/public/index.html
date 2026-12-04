@@ -1,0 +1,655 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>曜阳远控 · 把电脑装进浏览器</title>
+    <meta
+      name="description"
+      content="曜阳远控是一款可自托管的网页远程桌面：输入设备号与密码，就能在浏览器中控制 Windows 电脑、同步剪贴板、互传文件。"
+    />
+    <meta name="theme-color" content="#070a12" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+  </head>
+  <body class="landing">
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient-glow ambient-a"></div>
+      <div class="ambient-glow ambient-b"></div>
+      <div class="ambient-grid"></div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a class="brand" href="/" aria-label="曜阳远控首页">
+          <img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34" />
+          <span class="brand-text">
+            <strong>曜阳远控</strong>
+            <span>YAOYANG REMOTE</span>
+          </span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#features">功能</a>
+          <a href="#preview">界面</a>
+          <a href="#how">工作原理</a>
+          <a href="#security">安全</a>
+          <a href="#agent">主机端</a>
+        </nav>
+        <div class="header-actions">
+          <span class="server-pill" id="serverPill" title="服务器状态">
+            <i class="dot"></i>
+            <span id="serverText">连接服务中</span>
+          </span>
+          <a class="btn btn-ghost header-cta" href="#connect">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            连接设备
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-pulse"></span>
+              自托管远程桌面 · 浏览器就是客户端
+            </div>
+            <h1>
+              把任何一台 Windows，<br />
+              <span class="grad">装进浏览器。</span>
+            </h1>
+            <p class="lede">
+              输入设备号和密码，就能看到远端桌面、使用键鼠、同步剪贴板、互传文件。
+              不用装插件，不用给被控电脑做端口映射，像向日葵一样直接——但服务器完全属于你。
+            </p>
+            <ul class="hero-points">
+              <li>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 10.5l3.4 3.4L16 5.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                纯网页，零插件
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 10.5l3.4 3.4L16 5.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                局域网低延迟
+              </li>
+              <li>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 10.5l3.4 3.4L16 5.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                数据不出自己的服务器
+              </li>
+            </ul>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong>30<small>fps</small></strong>
+                <span>画面采集上限</span>
+              </div>
+              <div class="hero-stat">
+                <strong>256<small>bit</small></strong>
+                <span>会话恢复令牌</span>
+              </div>
+              <div class="hero-stat">
+                <strong>0<small>依赖</small></strong>
+                <span>浏览器端插件</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="connect-wrap">
+            <div class="connect-glow" aria-hidden="true"></div>
+            <div class="connect-card">
+              <div class="connect-head">
+                <div class="connect-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                    <rect x="3" y="4" width="18" height="13" rx="2.5" />
+                    <path d="M8 21h8M12 17v4" stroke-linecap="round" />
+                    <path d="M8.5 9.5l2 2-2 2M12.5 13.5h3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <div class="connect-title">
+                  <span>QUICK CONNECT</span>
+                  <h2>连接远程设备</h2>
+                </div>
+                <span class="secure-badge">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="7" width="10" height="7" rx="1.6" />
+                    <path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke-linecap="round" />
+                  </svg>
+                  会话鉴权
+                </span>
+              </div>
+
+              <form id="connectForm" class="connect-form" novalidate>
+                <label for="deviceId">设备号</label>
+                <div class="field field-id">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="2.5" y="4" width="15" height="11" rx="2" />
+                    <path d="M6.5 17h7M10 15v2" stroke-linecap="round" />
+                  </svg>
+                  <input
+                    id="deviceId"
+                    name="deviceId"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    maxlength="11"
+                    placeholder="000 000 000"
+                    aria-describedby="deviceHint"
+                  />
+                  <button type="button" class="field-action" id="pasteBtn">粘贴</button>
+                </div>
+                <span class="field-hint" id="deviceHint">主机端窗口里显示的 9 位数字</span>
+
+                <label for="password">访问密码</label>
+                <div class="field">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="3.5" y="8.5" width="13" height="9" rx="2" />
+                    <path d="M6.5 8.5V6a3.5 3.5 0 017 0v2.5" stroke-linecap="round" />
+                    <circle cx="10" cy="13" r="1.1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="off"
+                    maxlength="64"
+                    placeholder="6 位访问密码"
+                  />
+                  <button type="button" class="field-action" id="togglePw" aria-label="显示密码">显示</button>
+                </div>
+
+                <div class="form-row">
+                  <label class="check">
+                    <input type="checkbox" id="remember" />
+                    <span>记住设备号</span>
+                  </label>
+                  <a href="#agent" class="text-link">首次使用？</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block connect-submit" id="connectSubmit">
+                  <span class="submit-label">连接远程桌面</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <path d="M5 12h13M12 5.5l6.5 6.5-6.5 6.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+                <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+              </form>
+
+              <div class="recent" id="recentWrap" hidden>
+                <span class="recent-label">最近连接</span>
+                <div class="recent-list" id="recentList"></div>
+              </div>
+
+              <div class="connect-foot">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M8 1.8l5 2v4.1c0 3.1-2.1 5.4-5 6.3-2.9-.9-5-3.2-5-6.3V3.8l5-2z" stroke-linejoin="round" />
+                </svg>
+                密码只用于本次会话校验，不会写入浏览器存储
+              </div>
+            </div>
+
+            <div class="float-chip float-chip-a" aria-hidden="true">
+              <span class="chip-dot teal"></span>
+              1920 × 1080
+            </div>
+            <div class="float-chip float-chip-b" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M2 8h3l2-4 2.5 8L12 8h2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              12 ms 延迟
+            </div>
+          </div>
+        </div>
+
+        <div class="container marquee-wrap">
+          <div class="marquee" aria-label="产品能力">
+            <span>屏幕实时传输</span><i></i>
+            <span>键鼠直控</span><i></i>
+            <span>双向剪贴板</span><i></i>
+            <span>文件互传</span><i></i>
+            <span>多显示器切换</span><i></i>
+            <span>全屏与画质调节</span><i></i>
+            <span>断线自动恢复</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-section" id="preview">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">THE WORKSPACE</span>
+              <h2>熟悉的桌面，<br />只隔着一个标签页。</h2>
+            </div>
+            <p>
+              一块画布承载整块屏幕。键盘、鼠标、滚轮、剪贴板都在浏览器里完成，
+              右侧抽屉随时打开文件传输，不打断正在进行的操作。
+            </p>
+          </div>
+
+          <div class="preview-shell">
+            <div class="browser-frame">
+              <div class="browser-chrome">
+                <div class="browser-dots"><i></i><i></i><i></i></div>
+                <div class="browser-url">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <rect x="3" y="7" width="10" height="7" rx="1.6" />
+                    <path d="M5.5 7V5a2.5 2.5 0 015 0v2" stroke-linecap="round" />
+                  </svg>
+                  yaoyang.local / session
+                </div>
+                <span class="browser-live"><i></i> LIVE</span>
+              </div>
+              <div class="preview-app">
+                <div class="preview-bar">
+                  <div class="preview-device">
+                    <span class="status-dot"></span>
+                    <div>
+                      <strong>设计工作站 · DESKTOP-8K2F</strong>
+                      <span>Windows 10 · 1920 × 1080</span>
+                    </div>
+                  </div>
+                  <div class="preview-metrics">
+                    <span><b>12</b> ms</span>
+                    <span><b>18.4</b> fps</span>
+                    <span><b>6.2</b> Mbps</span>
+                  </div>
+                  <div class="preview-tools">
+                    <span class="preview-tool"></span>
+                    <span class="preview-tool"></span>
+                    <span class="preview-tool"></span>
+                    <span class="preview-tool accent"></span>
+                  </div>
+                </div>
+                <div class="preview-stage">
+                  <div class="fake-desktop">
+                    <div class="fake-wallpaper"></div>
+                    <div class="fake-dock">
+                      <i class="dock-icon a"></i><i class="dock-icon b"></i><i class="dock-icon c"></i>
+                      <i class="dock-icon d"></i><i class="dock-icon e"></i>
+                    </div>
+                    <div class="fake-window">
+                      <div class="fake-window-bar">
+                        <span class="fake-window-dots"><i></i><i></i><i></i></span>
+                        <span>项目文件 — 资源管理器</span>
+                      </div>
+                      <div class="fake-window-body">
+                        <div class="fake-sidebar">
+                          <i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <div class="fake-content">
+                          <div class="fake-toolbar"><i></i><i></i><i></i></div>
+                          <div class="fake-rows">
+                            <span></span><span></span><span></span><span></span><span></span>
+                          </div>
+                          <div class="fake-chart">
+                            <i style="--h: 34%"></i><i style="--h: 52%"></i><i style="--h: 44%"></i>
+                            <i style="--h: 70%"></i><i style="--h: 58%"></i><i style="--h: 86%"></i>
+                            <i style="--h: 64%"></i><i style="--h: 78%"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="fake-taskbar">
+                      <i class="task-start"></i><i></i><i></i><i></i>
+                      <span class="task-clock">21:06</span>
+                    </div>
+                    <div class="fake-cursor">
+                      <svg viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                        <path d="M2 1.5l15 10.2-6.6 1.3-3.2 7.6L2 1.5z" fill="#fff" stroke="#0b0e14" stroke-width="1.2" />
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="preview-hud">
+                    <span><i class="hud-dot"></i> 已连接</span>
+                    <span class="hud-sep"></span>
+                    <span>均衡画质</span>
+                    <span>100%</span>
+                    <span>显示器 1/1</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-float preview-float-a" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 10.5l3.4 3.4L16 5.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              键盘已捕获
+            </div>
+            <div class="preview-float preview-float-b" aria-hidden="true">
+              <span class="pulse-ring"></span>
+              端到端 12 ms
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="container">
+          <div class="section-head compact">
+            <div>
+              <span class="section-kicker">WHAT'S INSIDE</span>
+              <h2>够用的远程桌面，<br />不止是“看到”。</h2>
+            </div>
+            <p>从画面到输入，从剪贴板到文件，一条 WebSocket 会话全部搞定。</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card feature-wide">
+              <div class="feature-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="2.5" y="4" width="19" height="13" rx="2.4" />
+                  <path d="M8 21h8M12 17v4" stroke-linecap="round" />
+                  <path d="M7 11.5l2.2-2.2 2 2 3-3.4 2.8 2.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>低延迟画面传输</h3>
+              <p>
+                主机端直接采集屏幕，按需缩放与 JPEG 编码，通过 WebSocket 实时推送。
+                静态画面自动降频，动作时立即恢复。
+              </p>
+              <div class="feature-tags"><span>最高 30 fps</span><span>动态码率</span><span>增量静止检测</span></div>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon teal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="3" y="6" width="18" height="12" rx="2.4" />
+                  <path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>键鼠直达系统</h3>
+              <p>使用 Windows 原生 SendInput 注入，支持组合键、滚轮、拖拽与中文文字输入。</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon violet">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="7" y="3" width="10" height="18" rx="2.4" />
+                  <path d="M9.5 7h5M9.5 11h5M9.5 15h3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>双向剪贴板</h3>
+              <p>本地复制的文字，远端直接粘贴；远端复制的内容也能一键带回。</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 3v11M8 10l4 4 4-4" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>文件互传</h3>
+              <p>共享文件夹内浏览、上传、下载，进度就在侧栏，不必离开远程画面。</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <rect x="2.5" y="5" width="19" height="12" rx="2" />
+                  <path d="M8 21h8M12 17v4M6 9h5M6 12h3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>多显示器切换</h3>
+              <p>自动识别所有屏幕，随时切换被控显示器，分辨率与缩放各取所需。</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon rose">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 3l7 3v5.4c0 4.4-2.9 7.6-7 9.6-4.1-2-7-5.2-7-9.6V6l7-3z" stroke-linejoin="round" />
+                  <path d="M9 12l2.2 2.2L15.5 10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>会话安全</h3>
+              <p>访问密码 scrypt 加盐存储，一次性连接票据，失败次数限流，操作全程留痕。</p>
+            </article>
+
+            <article class="feature-card feature-cta">
+              <div>
+                <span class="section-kicker">READY WHEN YOU ARE</span>
+                <h3>现在就连上你的另一台电脑。</h3>
+                <p>主机端已经在运行？输入设备号和密码，三十秒内回到那张熟悉的桌面。</p>
+              </div>
+              <a class="btn btn-primary" href="#connect">
+                开始连接
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M5 12h13M12 5.5l6.5 6.5-6.5 6.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="how" id="how">
+        <div class="container">
+          <div class="section-head compact">
+            <div>
+              <span class="section-kicker">HOW IT WORKS</span>
+              <h2>三步开始，<br />第一次连接不到一分钟。</h2>
+            </div>
+            <p>被控电脑运行主机端，控制端只需要一个现代浏览器。</p>
+          </div>
+
+          <div class="steps">
+            <article class="step-card">
+              <span class="step-num">01</span>
+              <div class="step-art step-art-download" aria-hidden="true">
+                <div class="mini-window">
+                  <span></span><span></span><span></span>
+                </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 4v10M8 11l4 4 4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <h3>下载并运行主机端</h3>
+              <p>在需要被控制的 Windows 电脑上双击 YaoyangAgent.exe，窗口会显示设备号和访问密码。</p>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">02</span>
+              <div class="step-art step-art-code" aria-hidden="true">
+                <span>526 908 431</span>
+                <span class="masked">••••••</span>
+                <i class="scan-line"></i>
+              </div>
+              <h3>输入设备号与密码</h3>
+              <p>回到任意设备上的浏览器，打开本页面，填入这两项信息即可建立加密会话。</p>
+            </article>
+
+            <article class="step-card">
+              <span class="step-num">03</span>
+              <div class="step-art step-art-control" aria-hidden="true">
+                <div class="crosshair"><i></i><i></i></div>
+                <span class="control-dot"></span>
+                <span class="control-ring"></span>
+              </div>
+              <h3>像在本地一样操作</h3>
+              <p>点击画面捕获键盘，使用鼠标、滚轮和快捷键；需要传文件时打开右侧抽屉。</p>
+            </article>
+          </div>
+
+          <div class="how-note">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.2" />
+              <path d="M10 6.2v4.4M10 13.6h.01" stroke-linecap="round" />
+            </svg>
+            主机端需要与浏览器访问同一台服务器。跨公网使用时，请将服务部署到有 HTTPS 的域名下。
+          </div>
+        </div>
+      </section>
+
+      <section class="security" id="security">
+        <div class="container security-inner">
+          <div class="security-copy">
+            <span class="section-kicker">SECURITY, BY DEFAULT</span>
+            <h2>远程控制很敏感，<br />所以默认就很克制。</h2>
+            <p>
+              曜阳远控把会话控制权留在你自己的服务器上。没有第三方中继，
+              没有隐藏账号，所有连接都能在日志里找到。
+            </p>
+            <ul class="security-list">
+              <li>
+                <span class="check-icon">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+                <div><strong>密码不以明文落盘</strong><span>scrypt + 随机盐，单次校验约 50 ms，暴力尝试被限流。</span></div>
+              </li>
+              <li>
+                <span class="check-icon">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+                <div><strong>一次性连接票据</strong><span>密码校验通过后签发 60 秒票据，避免在 WebSocket 中反复传输密码。</span></div>
+              </li>
+              <li>
+                <span class="check-icon">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+                <div><strong>单会话独占</strong><span>同一设备同时只允许一个控制端，后加入者会被明确拒绝。</span></div>
+              </li>
+              <li>
+                <span class="check-icon">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5l3 3 7-7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </span>
+                <div><strong>可审计的连接记录</strong><span>设备上线、鉴权失败、会话起止都写入本机 audit.log。</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="security-visual" aria-hidden="true">
+            <div class="terminal-card">
+              <div class="terminal-head"><i></i><i></i><i></i><span>audit.log</span></div>
+              <div class="terminal-body">
+                <p><span class="t-dim">21:05:55</span> <span class="t-teal">agent-online</span> <span class="t-muted">device=526908431</span></p>
+                <p><span class="t-dim">21:06:01</span> <span class="t-amber">auth-ok</span> <span class="t-muted">ip=192.168.0.24</span></p>
+                <p><span class="t-dim">21:06:01</span> <span class="t-teal">session-start</span> <span class="t-muted">sid=9f2c…</span></p>
+                <p><span class="t-dim">21:06:42</span> <span class="t-muted">clipboard-sync</span> <span class="t-dim">12 chars</span></p>
+                <p><span class="t-dim">21:18:30</span> <span class="t-muted">file-saved</span> <span class="t-dim">report.pdf</span></p>
+                <p class="terminal-active"><span class="t-dim">21:24:10</span> <span class="t-teal">session-end</span> <span class="t-muted">duration=18m</span><i class="caret"></i></p>
+              </div>
+            </div>
+            <div class="security-orbit">
+              <span class="orbit-ring ring-a"></span>
+              <span class="orbit-ring ring-b"></span>
+              <span class="orbit-core">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 3l7 3v5.4c0 4.4-2.9 7.6-7 9.6-4.1-2-7-5.2-7-9.6V6l7-3z" stroke-linejoin="round" />
+                  <path d="M9 12l2.2 2.2L15.5 10" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="agent-section" id="agent">
+        <div class="container agent-card">
+          <div class="agent-main">
+            <span class="section-kicker">HOST AGENT</span>
+            <h2>在你的 Windows 上，<br />放下这个小小的主机端。</h2>
+            <p>
+              49 KB 的控制台程序，免安装、无需管理员权限。第一次运行会自动生成设备号与密码，
+              之后每次启动自动重连服务器。
+            </p>
+            <div class="agent-actions">
+              <a class="btn btn-primary" href="/download/agent.exe" id="downloadAgent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M12 4v11M8 11l4 4 4-4M5 19h14" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                下载 Windows 主机端
+              </a>
+              <a class="btn btn-ghost" href="#connect">我已经在运行</a>
+            </div>
+            <div class="agent-meta">
+              <span><i class="meta-dot"></i> Windows 10 / 11</span>
+              <span>.NET Framework 4.5+</span>
+              <span>约 49 KB</span>
+            </div>
+          </div>
+
+          <div class="agent-console" aria-label="主机端输出示例">
+            <div class="console-head">
+              <span class="console-title">YaoyangAgent.exe</span>
+              <span class="console-badge">RUNNING</span>
+            </div>
+            <pre class="console-body"><span class="c-dim">┌────────────────────────────────────────────┐</span>
+<span class="c-dim">│</span>  <span class="c-amber">曜阳远控 · Windows 主机端</span>             <span class="c-dim">│</span>
+<span class="c-dim">└────────────────────────────────────────────┘</span>
+
+  设备号：  <span class="c-white">526 908 431</span>
+  访问密码：<span class="c-amber">K7M2QX</span>
+  设备名称：<span class="c-teal">设计工作站</span>
+
+  <span class="c-dim">正在连接服务器 ws://192.168.1.10:8686 …</span>
+  <span class="c-teal">已连接</span>，等待远程协助…
+  <span class="c-dim">›</span> <span class="console-caret"></span></pre>
+            <div class="console-foot">配置文件：%APPDATA%\YaoyangRemote\agent-config.json</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img class="brand-mark" src="/favicon.svg" alt="" width="30" height="30" />
+            <span class="brand-text">
+              <strong>曜阳远控</strong>
+              <span>YAOYANG REMOTE</span>
+            </span>
+          </a>
+          <p>可自托管的网页远程桌面。你的设备，你的服务器，你的会话。</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <strong>产品</strong>
+            <a href="#features">功能</a>
+            <a href="#preview">界面</a>
+            <a href="#agent">主机端</a>
+          </div>
+          <div>
+            <strong>使用</strong>
+            <a href="#how">快速开始</a>
+            <a href="#security">安全说明</a>
+            <a href="/api/health" target="_blank" rel="noreferrer">服务状态</a>
+          </div>
+          <div>
+            <strong>开发者</strong>
+            <a href="#how">部署说明</a>
+            <a href="#agent">构建主机端</a>
+            <a href="#security">审计日志</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 曜阳远控 · 仅供自有设备远程管理使用</span>
+        <span class="footer-status"><i></i> 服务运行中</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.5" />
+        <path d="M10 6.5v4M10 13.5h.01" stroke-linecap="round" />
+      </svg>
+      <span id="toastText"></span>
+    </div>
+
+    <script src="/js/landing.js"></script>
+  </body>
+</html>
+
+

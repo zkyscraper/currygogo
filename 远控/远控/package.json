@@ -1,0 +1,28 @@
+{
+  "name": "yaoyang-remote",
+  "version": "1.0.0",
+  "private": true,
+  "description": "曜阳远控 — 像向日葵一样，用浏览器远程控制 Windows 电脑",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "test": "node test/smoke.js",
+    "test:qa": "node test/qa.js",
+    "test:smoke": "node test/smoke.js",
+    "test:e2e": "node test/e2e.js",
+    "test:keyboard": "node test/keyboard.js",
+    "test:reconnect": "node test/reconnect.js",
+    "shot": "node test/shot.js",
+    "build:agent": "powershell -NoProfile -ExecutionPolicy Bypass -File agent/build.ps1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}

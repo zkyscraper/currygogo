@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <radialGradient id="bg" cx="70%" cy="18%" r="80%">
+      <stop offset="0" stop-color="#1b3a4a"/>
+      <stop offset="0.5" stop-color="#0b1720"/>
+      <stop offset="1" stop-color="#050a0d"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fe8ff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#146078" stop-opacity=".25"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5eead4" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#0a1a20" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="950" cy="130" r="220" fill="#5eead4" opacity=".08" filter="url(#blur)"/>
+  <ellipse cx="640" cy="585" rx="430" ry="95" fill="url(#floor)"/>
+  <g stroke="#5eead4" stroke-opacity=".13">
+    <path d="M0 460H1280M0 490H1280M0 520H1280M0 550H1280M0 580H1280"/>
+    <path d="M220 460L640 640M400 460L640 640M580 460L640 640M700 460L640 640M860 460L640 640M1040 460L640 640"/>
+  </g>
+  <g>
+    <polygon points="640,205 805,295 775,540 640,610 505,540 475,295" fill="url(#body)" stroke="#a5f3fc" stroke-opacity=".7"/>
+    <polyline points="640,205 640,610" stroke="#d9ffff" stroke-opacity=".5"/>
+    <polyline points="475,295 805,295" stroke="#d9ffff" stroke-opacity=".35"/>
+    <polyline points="505,540 775,540" stroke="#d9ffff" stroke-opacity=".35"/>
+    <g fill="#5eead4" opacity=".8">
+      <rect x="585" y="320" width="34" height="30" rx="4"/>
+      <rect x="661" y="320" width="34" height="30" rx="4"/>
+      <rect x="620" y="373" width="40" height="14" rx="4"/>
+      <rect x="600" y="397" width="14" height="40" rx="4"/>
+      <rect x="666" y="397" width="14" height="40" rx="4"/>
+    </g>
+    <g fill="none" stroke="#a5f3fc" stroke-opacity=".35">
+      <circle cx="640" cy="355" r="190"/>
+      <circle cx="640" cy="355" r="250" stroke-dasharray="3 12"/>
+    </g>
+  </g>
+  <g font-family="Microsoft YaHei, Segoe UI, sans-serif">
+    <text x="64" y="76" fill="#7dd3c7" font-size="13" letter-spacing="4">REFERENCE / 3D SCENE 01</text>
+    <text x="64" y="124" fill="#efffff" font-size="32" font-weight="600">角色三视图参考</text>
+    <text x="64" y="162" fill="#7d9aa4" font-size="14">角度：正 / 侧 / 背 · 材质：哑光青绿 · 目标：低模</text>
+    <g transform="translate(64,580)" font-family="Segoe UI" font-size="12" fill="#7d9aa4">
+      <text>REFERENCE SHEET · 1280 × 720</text>
+      <text y="22" fill="#5eead4">KULI DOG FACTORY / PROJECT INPUT</text>
+    </g>
+    <g transform="translate(1050,74)" fill="none" stroke="#5eead4" stroke-opacity=".4">
+      <circle cx="38" cy="38" r="38"/><path d="M20 40l13 13 24-28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

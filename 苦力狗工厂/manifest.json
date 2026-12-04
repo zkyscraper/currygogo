@@ -1,0 +1,72 @@
+{
+    "name" : "苦力狗工厂",
+    "appid" : "__UNI__56059CE",
+    "description" : "苦力狗工厂 · 手机端",
+    "versionName" : "1.6.4",
+    "versionCode" : "164",
+    "transformPx" : false,
+    "app-plus" : {
+        "safearea" : {
+            "background" : "#f7f4ee",
+            "bottom" : {
+                "offset" : "auto"
+            }
+        },
+        "statusbar" : {
+            "immersed" : "none",
+            "style" : "dark",
+            "background" : "#f7f4ee"
+        },
+        "launchwebview" : {
+            "statusbar" : {
+                "immersed" : "none",
+                "style" : "dark",
+                "background" : "#f7f4ee"
+            }
+        },
+        "usingComponents" : true,
+        "nvueStyleCompiler" : "uni-app",
+        "compilerVersion" : 3,
+        "splashscreen" : {
+            "alwaysShowBeforeRender" : true,
+            "waiting" : true,
+            "autoclose" : true,
+            "delay" : 0
+        },
+        "modules" : {},
+        "distribute" : {
+            "android" : {
+                "packagename" : "com.currygogo.factory",
+                "minSdkVersion" : 21,
+                "targetSdkVersion" : 34,
+                "permissions" : [
+                    "<uses-permission android:name=\"android.permission.INTERNET\"/>",
+                    "<uses-permission android:name=\"android.permission.ACCESS_NETWORK_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.ACCESS_WIFI_STATE\"/>",
+                    "<uses-permission android:name=\"android.permission.RECORD_AUDIO\"/>",
+                    "<uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\"/>",
+                    "<uses-permission android:name=\"android.permission.VIBRATE\"/>",
+                    "<uses-permission android:name=\"android.permission.WAKE_LOCK\"/>"
+                ]
+            },
+            "ios" : {
+                "dSYMs" : false
+            },
+            "sdkConfigs" : {},
+            "icons" : {
+                "android" : {
+                    "hdpi" : "static/icons/72x72.png",
+                    "xhdpi" : "static/icons/96x96.png",
+                    "xxhdpi" : "static/icons/144x144.png",
+                    "xxxhdpi" : "static/icons/192x192.png",
+                    "android1024" : "static/icon-1024.png"
+                }
+            }
+        }
+    },
+    "quickapp" : {},
+    "mp-weixin" : {
+        "usingComponents" : true
+    },
+    "vueVersion" : "3"
+}

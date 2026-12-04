@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>苦力狗工厂 · DCC / 展厅工作站协同</title>
+    <meta name="description" content="面向 DCC 制作与展厅集成的聊天式工作站协同平台：项目分线、软件能力标签、多机调度、截图/录屏验收。" />
+    <meta name="theme-color" content="#f2f0ea" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/app.css?v=20261130-88" />
+  </head>
+  <body>
+    <div class="login-screen" id="loginScreen">
+      <div class="login-bg" aria-hidden="true">
+        <div class="login-glow"></div>
+        <div class="login-grid"></div>
+      </div>
+      <div class="login-art" aria-hidden="true">
+        <img src="/favicon.svg?v=2" alt="" class="login-logo" />
+        <div class="login-art-copy">
+          <span class="mono-label">KULI DOG FACTORY / DCC · EXHIBITION</span>
+          <h1>DCC 与展厅集群，<br />在聊天里开工。</h1>
+          <p>为 DCC 制作与展厅集成定制：项目分线、软件能力标签、多机调度、截图/录屏验收，成果自动回到会话。</p>
+        </div>
+        <div class="login-node-strip">
+          <span><i class="dot online"></i> Blender / DCC</span>
+          <span><i class="dot online"></i> UE 打包</span>
+          <span><i class="dot idle"></i> 展厅联调</span>
+        </div>
+      </div>
+      <div class="login-card">
+        <div class="login-card-head">
+          <img src="/favicon.svg?v=2" alt="" width="34" height="34" />
+          <div>
+            <strong>苦力狗工厂</strong>
+            <span>KULI DOG FACTORY</span>
+          </div>
+        </div>
+        <h2>登录工作区</h2>
+        <p class="login-sub">使用账号密码进入。数据保存在这台服务器。</p>
+        <form id="loginForm">
+          <label for="loginUser">账号</label>
+          <input id="loginUser" name="username" autocomplete="username" required />
+          <label for="loginPass">密码</label>
+          <input id="loginPass" name="password" type="password" autocomplete="current-password" required />
+          <button type="submit" class="btn btn-primary btn-block" id="loginBtn">进入工作区</button>
+          <p class="form-error" id="loginError" role="alert"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="app" id="app" hidden>
+      <div class="net-banner" id="netBanner" hidden>
+        <span class="net-dot"></span>
+        <span id="netBannerText">网络断开，正在重连…</span>
+      </div>
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" /></svg>
+        </button>
+        <a class="brand" href="/" aria-label="苦力狗工厂">
+          <img src="/favicon.svg?v=2" alt="" width="30" height="30" />
+          <span class="brand-copy"><strong>苦力狗工厂</strong><span>DCC / EXHIBITION ORCHESTRATOR</span></span>
+        </a>
+        <div class="topbar-divider"></div>
+        <span class="workspace-name">DCC · 展厅工作区</span>
+        <div class="topbar-actions">
+          <span class="online-pill" id="onlinePill"><i class="dot"></i><span id="onlineText">0 台在线</span></span>
+          <button class="btn btn-primary btn-sm" id="newTaskBtnTop">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 4v12M4 10h12" stroke-linecap="round" /></svg>
+            新建任务
+          </button>
+          <button class="icon-btn notify-btn" id="notifyBtn" title="通知" aria-label="通知">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 9a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <span class="notify-dot" id="notifyDot" hidden></span>
+          </button>
+          <button class="user-chip" id="userChip"><span class="user-avatar" id="userAvatar">周</span><span id="userName">周老师</span></button>
+          <button class="icon-btn" id="logoutBtn" title="退出登录" aria-label="退出登录">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 5H6a2 2 0 00-2 2v10a2 2 0 002 2h4M15 8l4 4-4 4M19 12H9" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="shell">
+        <aside class="sidebar" id="sidebar">
+          <div class="sidebar-mobile-head">
+            <span>工作区菜单</span>
+            <button class="icon-btn" type="button" id="sidebarClose" aria-label="关闭菜单">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+            </button>
+          </div>
+          <nav class="main-nav" aria-label="主导航">
+            <button class="nav-item" data-view="nodes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="6" rx="1.6" /><rect x="3" y="14" width="18" height="6" rx="1.6" /><path d="M7 7h.01M7 17h.01" stroke-linecap="round" /></svg>
+              工作站
+            </button>
+            <button class="nav-item" data-view="settings">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2" /><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4" stroke-linecap="round" /></svg>
+              设置
+            </button>
+          </nav>
+
+          <div class="side-block">
+            <div class="side-heading"><span>项目</span><span class="side-count" id="roomCount" title="项目总数（不含已归档）">0</span><button class="side-link" id="showArchivedBtn" type="button" title="查看已归档的项目">归档</button><button class="side-add" id="newProjectBtn" title="新建项目" aria-label="新建项目">+</button></div>
+            <div class="side-search"><input id="projectSearch" placeholder="搜索项目" /></div>
+            <div class="room-list" id="roomList"></div>
+            <button class="side-new-project" id="newProjectInlineBtn" type="button">
+              <span class="plus">＋</span>新建项目
+            </button>
+          </div>
+
+          <div class="side-block">
+            <div class="side-heading"><span>在线工作站</span><a href="#" data-view="nodes" class="side-link">全部</a></div>
+            <div class="node-mini-list" id="nodeMini"></div>
+          </div>
+
+
+          <div class="sidebar-footer">
+            <span class="dot online"></span>
+            <span>调度中心运行中</span>
+            <span class="mono-label">v0.1</span>
+          </div>
+        </aside>
+        <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+        <main class="main" id="main">
+          <div class="project-bar" id="projectBar" hidden></div>
+          <div id="view" class="view"></div>
+        </main>
+      </div>
+    </div>
+
+    <aside class="drawer" id="taskDrawer" hidden aria-label="任务详情">
+      <div class="drawer-head">
+        <div><span class="mono-label">TASK DETAIL</span><h2 id="drawerTitle">任务</h2></div>
+        <button class="icon-btn" id="drawerClose" aria-label="关闭任务详情">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+
+    <div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle" hidden>
+      <form class="modal task-form" id="taskForm">
+        <div class="modal-head">
+          <div><span class="mono-label">NEW TASK</span><h2 id="taskModalTitle">下发新任务</h2></div>
+          <button type="button" class="icon-btn" id="taskModalClose" aria-label="关闭">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <label for="taskTitle">任务标题</label>
+        <input id="taskTitle" maxlength="100" placeholder="例如：把角色模型导出 FBX 并渲染三视图" required />
+        <label for="taskDesc">补充描述</label>
+        <textarea id="taskDesc" rows="3" placeholder="输入参数、输入文件路径、验收标准…"></textarea>
+        <label for="taskTemplate">行业模板</label>
+        <select id="taskTemplate"></select>
+        <p class="template-note" id="templateNote">选择模板可自动带入交付物、能力标签和验收口径。</p>
+        <div class="form-grid">
+          <div>
+            <label for="taskRoom">发到项目</label>
+            <select id="taskRoom"></select>
+          </div>
+          <div>
+            <label for="taskPriority">优先级</label>
+            <select id="taskPriority">
+              <option value="normal">普通</option>
+              <option value="high">高</option>
+              <option value="low">低</option>
+            </select>
+          </div>
+        </div>
+        <label for="taskMode">执行方式</label>
+        <select id="taskMode">
+          <option value="auto">按能力标签自动匹配空闲工作站</option>
+          <option value="node">指定工作站</option>
+          <option value="human">分配给人</option>
+        </select>
+        <div class="form-grid mode-node" hidden>
+          <div>
+            <label for="taskNode">工作站</label>
+            <select id="taskNode"></select>
+          </div>
+          <div>
+            <label for="taskCaps">能力标签（逗号分隔）</label>
+            <input id="taskCaps" placeholder="blender,render" />
+          </div>
+        </div>
+        <div class="form-grid mode-human" hidden>
+          <div>
+            <label for="taskHuman">成员</label>
+            <select id="taskHuman"></select>
+          </div>
+        </div>
+        <div class="form-grid mode-auto" hidden>
+          <div>
+            <label for="taskAutoCaps">需要的能力标签</label>
+            <input id="taskAutoCaps" placeholder="blender,render（留空则匹配任一空闲工作站）" />
+          </div>
+        </div>
+        <label>参考素材（图片 / 视频 / 文本 / 压缩包，可拖入或粘贴）</label>
+        <div class="attach-picker attach-drop" id="taskAttachDrop">
+          <span class="attach-drop-hint">把参考素材拖到这里，或直接粘贴</span>
+          <div class="attach-list" id="taskAttachList"></div>
+        </div>
+        <label for="taskDue">截止时间</label>
+        <input id="taskDue" type="datetime-local" />
+        <p class="form-error" id="taskError" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="taskCancel">取消</button>
+          <button type="submit" class="btn btn-primary" id="taskSubmit">下发任务</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+      <form class="modal" id="projectForm">
+        <div class="modal-head">
+          <div><span class="mono-label">NEW PROJECT</span><h2 id="projectModalTitle">新建项目</h2></div>
+          <button type="button" class="icon-btn" id="projectModalClose" aria-label="关闭">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <label for="projectName">项目名</label>
+        <input id="projectName" maxlength="40" placeholder="例如：P21 环幕鱼缸" required />
+        <label for="projectDesc">项目说明</label>
+        <textarea id="projectDesc" rows="2" placeholder="这条群聊线做什么、交付什么"></textarea>
+        <label for="projectWorkspaceNode">目标电脑</label>
+        <select id="projectWorkspaceNode">
+          <option value="">先选择一台在线工作站</option>
+        </select>
+        <label for="projectWorkspace">工作区路径（目标电脑上）</label>
+        <div class="workspace-row">
+          <input id="projectWorkspace" maxlength="300" placeholder="先选目标电脑，再点「浏览…」" disabled />
+          <button type="button" class="btn btn-ghost btn-sm" data-folder-picker="projectWorkspace" disabled>浏览…</button>
+        </div>
+        <p class="form-hint">留空 = 任务在哪台电脑跑，就在那台电脑的 &lt;桥接目录&gt;\workspaces\&lt;项目ID&gt; 建工作区；填相对名（如 大航海1632）= 每台电脑各自的 workspaces 下同名目录；填绝对路径（D:\…）= 只对拥有该路径的那台电脑有效。目录不存在会自动创建。</p>
+        <p class="form-hint">每个项目自动获得一条独立群聊线，消息、任务、参考素材互不串线。</p>
+        <p class="form-error" id="projectError" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="projectCancel">取消</button>
+          <button type="submit" class="btn btn-primary" id="projectSubmit">创建项目</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-backdrop" id="projectMembersModal" role="dialog" aria-modal="true" aria-labelledby="projectMembersTitle" hidden>
+      <div class="modal members-modal">
+        <div class="modal-head">
+          <div><span class="mono-label">PROJECT SETTINGS</span><h2 id="projectMembersTitle">项目设置</h2></div>
+          <button type="button" class="icon-btn" id="projectMembersClose" aria-label="关闭">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <div class="pm-tabs" role="tablist">
+          <button type="button" class="pm-tab active" data-pm-tab="members">成员</button>
+          <button type="button" class="pm-tab" data-pm-tab="settings">设置</button>
+          <button type="button" class="pm-tab" data-pm-tab="automation">自动化</button>
+          <button type="button" class="pm-tab" data-pm-tab="advanced">进阶</button>
+        </div>
+
+        <div class="pm-panel" data-pm-panel="members">
+          <div class="member-list" id="projectMemberList"></div>
+          <label for="projectMemberSelect">添加已加入团队的成员</label>
+          <div class="member-add-row">
+            <select id="projectMemberSelect"></select>
+            <button class="btn btn-ghost btn-sm" type="button" id="projectAddMember">添加</button>
+          </div>
+          <div class="invite-box">
+            <h2>邀请外部人员</h2>
+            <p class="form-hint">生成一次性链接，7 天内有效；对方打开后注册或登录即可加入这个项目。</p>
+            <button class="btn btn-primary btn-sm" type="button" id="projectInviteBtn">生成邀请链接</button>
+            <div class="invite-result" id="projectInviteResult" hidden>
+              <input id="projectInviteUrl" readonly placeholder="邀请链接" />
+              <button class="btn btn-ghost btn-sm" type="button" id="projectInviteCopy">复制</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pm-panel" data-pm-panel="settings" hidden>
+          <div class="project-settings-box">
+            <label class="project-setting-row"><span>项目名称</span><input id="projectSettingsName" maxlength="40" /></label>
+            <label class="project-setting-row"><span>项目描述</span><input id="projectSettingsDesc" maxlength="240" /></label>
+            <label class="project-setting-row"><span>目标电脑</span><select id="projectSettingsWorkspaceNode"><option value="">先选择一台在线工作站</option></select></label>
+            <label class="project-setting-row"><span>工作区</span><input id="projectSettingsWorkspace" maxlength="300" placeholder="先选目标电脑，再点下面的浏览" disabled /></label>
+            <div class="project-setting-row"><span></span><button type="button" class="btn btn-ghost btn-sm" data-folder-picker="projectSettingsWorkspace" disabled>浏览该电脑的文件夹…</button></div>
+            
+            <div class="project-settings-actions">
+              <button class="btn btn-ghost btn-sm" type="button" id="projectSettingsSave">保存项目设置</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="projectArchiveBtn">归档项目</button>
+              <button class="btn btn-danger btn-sm" type="button" id="projectDeleteBtn">删除项目</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pm-panel" data-pm-panel="automation" hidden>
+          <div class="automation-box" id="projectAutomationBox">
+            <label class="automation-toggle">
+              <input type="checkbox" id="projectReviewNotify" />
+              <span>任务进入「待验收」时通知创建者</span>
+            </label>
+            <label class="automation-toggle">
+              <input type="checkbox" id="projectReviewWatchers" />
+              <span>待验收时也通知关注人</span>
+            </label>
+            <label class="automation-toggle">
+              <input type="checkbox" id="projectFailureNotify" />
+              <span>任务执行失败时通知创建者</span>
+            </label>
+            <label class="automation-toggle">
+              <input type="checkbox" id="projectFailureWatchers" />
+              <span>失败时也通知关注人</span>
+            </label>
+            <p class="form-hint">默认开启；关闭后不影响其他站内通知。</p>
+          </div>
+          <div class="automation-log-box" id="automationLogBox" hidden>
+            <div class="automation-log-head">
+              <h2>自动化记录</h2>
+              <button class="btn btn-ghost btn-sm" type="button" id="automationLogExport">导出</button>
+            </div>
+            <div class="automation-log-list" id="automationLogList"></div>
+          </div>
+        </div>
+
+        <div class="pm-panel" data-pm-panel="advanced" hidden>
+          <div class="milestone-box">
+            <h2>里程碑</h2>
+            <div class="milestone-list" id="projectMilestoneList"></div>
+            <div class="milestone-add-row">
+              <input id="projectMilestoneName" maxlength="60" placeholder="添加里程碑，例如：一阶段验收" />
+              <input id="projectMilestoneDue" type="date" />
+              <button class="btn btn-ghost btn-sm" type="button" id="projectMilestoneAdd">添加</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="projectMilestoneCancel" hidden>取消</button>
+            </div>
+          </div>
+          <div class="field-box">
+            <h2>项目字段</h2>
+            <div class="field-list" id="projectFieldList"></div>
+            <div class="field-add-row">
+              <input id="projectFieldName" maxlength="30" placeholder="添加字段，例如：交付格式" />
+              <button class="btn btn-ghost btn-sm" type="button" id="projectFieldAdd">添加</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="projectFieldCancel" hidden>取消</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="form-error" id="projectMemberError" role="alert"></p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" id="projectMembersDone">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="permissionModal" role="dialog" aria-modal="true" aria-labelledby="permissionTitle" hidden>
+      <div class="modal permission-modal">
+        <div class="modal-head">
+          <div><span class="mono-label">PERMISSION REQUIRED</span><h2 id="permissionTitle">工作站权限不足</h2></div>
+          <button type="button" class="icon-btn" id="permissionClose" aria-label="关闭">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <p class="form-hint" id="permissionSummary">任务没有产生交付物。平台没有切换到其他方案，也不会自动开全机权限。</p>
+        <pre class="permission-path" id="permissionPath"></pre>
+        <p class="permission-warning">只给这个任务目录补沙箱写权限；共享工作站不要开 <code>danger-full-access</code>。</p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" id="permissionCopy">复制目录</button>
+          <button class="btn btn-ghost" type="button" id="permissionGoTask">查看任务</button>
+          <button class="btn btn-primary" type="button" id="permissionDismiss">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="media-viewer" id="mediaViewer" hidden>
+      <button class="media-close" id="mediaClose" aria-label="关闭">×</button>
+      <div class="media-stage" id="mediaStage"></div>
+      <div class="media-caption" id="mediaCaption"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-dot"></span>
+      <span id="toastText"></span>
+    </div>
+
+    <script src="/js/uni.webview.js"></script>
+    <script src="/js/app.js?v=20261130-88"></script>
+  </body>
+</html>
+
