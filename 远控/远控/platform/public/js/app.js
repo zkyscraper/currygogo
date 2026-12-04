@@ -6427,6 +6427,18 @@ node platform/agent.js --node-id node-real-01 \\
           )}">取消任务</button>`
         );
       }
+      if (task.status === 'review') {
+        actions.push(
+          `<button class="btn btn-primary btn-sm" data-task-action="accept" data-task-id="${escapeHtml(
+            task.id
+          )}">验收通过</button>`
+        );
+        actions.push(
+          `<button class="btn btn-ghost btn-sm" data-task-action="reject" data-task-id="${escapeHtml(
+            task.id
+          )}">打回重做</button>`
+        );
+      }
       if (task.assigneeType === 'human' && ['assigned', 'running'].includes(task.status)) {
         actions.push(
           `<button class="btn btn-primary btn-sm" data-task-action="complete" data-task-id="${escapeHtml(
@@ -7357,6 +7369,17 @@ node platform/agent.js --node-id node-real-01 \\
           method: 'PATCH',
           body: JSON.stringify({ status: 'cancelled' }),
         });
+      } else if (action === 'accept') {
+        await api(`/api/tasks/${encodeURIComponent(taskId)}/complete`, { method: 'POST' });
+        toast('已验收通过，下游任务自动解锁');
+      } else if (action === 'reject') {
+        const reason = window.prompt('打回原因（会写进任务描述，AI 按这个重做）', '产出不完整，请补齐');
+        if (reason === null) return;
+        await api(`/api/tasks/${encodeURIComponent(taskId)}/reject`, {
+          method: 'POST',
+          body: JSON.stringify({ reason }),
+        });
+        toast('已打回，任务重新排队');
       } else if (action === 'complete') {
         await api(`/api/tasks/${encodeURIComponent(taskId)}`, {
           method: 'PATCH',

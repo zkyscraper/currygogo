@@ -2581,6 +2581,58 @@ const lastRegisterAt = new Map();
 const stateAskedAt = new Map();
 const lastDispatchLogAt = new Map();
 
+// 验收通过 = 解锁下游：依赖它的任务去掉这个阻塞，能跑就立刻派出去
+function unlockDependents(task, user) {
+  const unlocked = [];
+  for (const item of db.tasks) {
+    if (!Array.isArray(item.blockedBy) || !item.blockedBy.includes(task.id)) continue;
+    item.blockedBy = item.blockedBy.filter((blockerId) => blockerId !== task.id);
+    if (!item.blockedBy.length && ['draft', 'queued'].includes(item.status)) {
+      item.status = 'queued';
+      item.updatedAt = now();
+      addLog(item, `依赖「${task.title}」已验收，开始执行`);
+      unlocked.push(item);
+      broadcastTask(item);
+    } else {
+      item.updatedAt = now();
+      broadcastTask(item);
+    }
+  }
+  if (unlocked.length) {
+    saveDb();
+    addMessage(
+      task.roomId,
+      'system',
+      'system',
+      `「${task.title}」验收通过，已解锁下游任务：${unlocked.map((x) => `「${x.title}」`).join('、')}`,
+      task.id
+    );
+    setTimeout(dispatchQueued, 300);
+  }
+  // 项目目标进度：全部完成时提示一句
+  try {
+    const project = getProjectByRoom(task.roomId);
+    const tasks = db.tasks.filter((item) => item.roomId === task.roomId && !item.draft);
+    const total = tasks.length;
+    const done = tasks.filter((item) => ['done', 'cancelled'].includes(item.status)).length;
+    if (project && total > 0) {
+      project.progress = Math.round((done / total) * 100);
+      project.progressAt = now();
+      saveDb();
+      broadcast({ type: 'project', project: serializeProject(project) });
+      if (done === total) {
+        addMessage(
+          task.roomId,
+          'system',
+          'system',
+          `项目「${project.name}」的全部任务都已完成，目标达成。`
+        );
+      }
+    }
+  } catch (_) {}
+  return unlocked;
+}
+
 function dispatchQueued() {
   for (const task of db.tasks.filter((t) => t.status === 'queued')) {
     tryDispatch(task);
@@ -7054,6 +7106,32 @@ function startOwnerTransferAlign(project) {
     }
     return sendJson(res, 200, { ok: true, task: publicTask(next) });
   }
+  // 打回重做：验收不通过，带着意见回到队列
+  const taskReject = pathname.match(/^\/api\/tasks\/([^/]+)\/reject$/);
+  if (taskReject && req.method === 'POST') {
+    const task = getTask(decodeURIComponent(taskReject[1]));
+    if (!task || !canAccessRoom(user, task.roomId)) return sendJson(res, 404, { error: '任务不存在' });
+    const body = await readJson(req, 16 * 1024).catch(() => ({}));
+    const reason = safeText(body.reason || '', 500);
+    task.rejectCount = (task.rejectCount || 0) + 1;
+    task.description = `${task.description || ''}\n\n打回意见（${user.name}）：${reason || '不通过，请重做'}`.slice(
+      0,
+      20000
+    );
+    task.status = 'queued';
+    task.progress = 0;
+    task.assigneeType = null;
+    task.assigneeId = null;
+    task.assigneeName = '';
+    task.summary = '';
+    task.updatedAt = now();
+    addLog(task, `${user.name} 打回重做：${reason || '不通过'}`);
+    saveDb();
+    broadcastTask(task);
+    tryDispatch(task);
+    return sendJson(res, 200, { task: publicTask(task) });
+  }
+
   const taskAction = pathname.match(/^\/api\/tasks\/([^/]+)\/(cancel|retry|complete)$/);
   if (taskAction && req.method === 'POST') {
     const task = getTask(decodeURIComponent(taskAction[1]));
@@ -7061,6 +7139,7 @@ function startOwnerTransferAlign(project) {
     const action = taskAction[2];
     if (action === 'complete') {
       updateTask(task, { status: 'done' }, user);
+      unlockDependents(task, user);
     } else if (action === 'cancel') {
       updateTask(task, { status: 'cancelled' }, user);
     } else if (action === 'retry') {
@@ -7077,6 +7156,77 @@ function startOwnerTransferAlign(project) {
       tryDispatch(task);
     }
     return sendJson(res, 200, { task: publicTask(task) });
+  }
+
+  // 通用成果预览：把任务产物整理成“人类能看”的结构（摘要 + 图片 + 表格 + 文件）
+  const previewMatch = pathname.match(/^\/api\/tasks\/([^/]+)\/preview$/);
+  if (previewMatch && req.method === 'GET') {
+    const task = getTask(decodeURIComponent(previewMatch[1]));
+    if (!task) return sendJson(res, 404, { error: '任务不存在' });
+    if (!canAccessRoom(user, task.roomId)) return sendJson(res, 403, { error: '无权查看' });
+    const records = (task.artifacts || [])
+      .map((artifactId) => db.artifacts.find((item) => item.id === artifactId))
+      .filter(Boolean);
+    const images = records
+      .filter((item) => String(item.mime || '').startsWith('image/'))
+      .map((item) => ({ name: item.name, url: `/api/artifacts/${item.id}` }));
+    const tables = [];
+    const files = [];
+    for (const item of records) {
+      const full = path.join(DATA_DIR, item.file);
+      if (!full.startsWith(UPLOAD_DIR) || !fs.existsSync(full)) continue;
+      if (/\.csv$/i.test(item.name) && tables.length < 4) {
+        try {
+          const stat = fs.statSync(full);
+          if (stat.size <= 8 * 1024 * 1024) {
+            const raw = fs.readFileSync(full, 'utf8');
+            const lines = raw.split(/\r?\n/).filter((line) => line.trim());
+            const parseLine = (line) => {
+              const out = [];
+              let cur = '';
+              let quoted = false;
+              for (let i = 0; i < line.length; i += 1) {
+                const ch = line[i];
+                if (ch === '"') {
+                  if (quoted && line[i + 1] === '"') {
+                    cur += '"';
+                    i += 1;
+                  } else quoted = !quoted;
+                } else if (ch === ',' && !quoted) {
+                  out.push(cur);
+                  cur = '';
+                } else cur += ch;
+              }
+              out.push(cur);
+              return out.map((cell) => cell.trim());
+            };
+            const header = parseLine(lines[0] || '');
+            const rows = lines.slice(1, 201).map(parseLine);
+            tables.push({
+              name: item.name,
+              url: `/api/artifacts/${item.id}`,
+              total: Math.max(0, lines.length - 1),
+              header,
+              rows,
+            });
+            continue;
+          }
+        } catch (_) {}
+      }
+      files.push({
+        name: item.name,
+        size: item.size,
+        mime: item.mime,
+        url: `/api/artifacts/${item.id}?download=1`,
+      });
+    }
+    return sendJson(res, 200, {
+      task: publicTask(task),
+      summary: String(task.summary || ''),
+      images,
+      tables,
+      files,
+    });
   }
 
   const artifactMatch = pathname.match(/^\/api\/tasks\/([^/]+)\/artifacts$/);
@@ -8191,6 +8341,27 @@ function handleAgentMessage(ws, msg) {
       if (orphan.id === activeId) {
         orphan.bootPending = false;
         saveDb();
+        continue;
+      }
+      // 机器反复回报“没在执行”时不能无限重派：达到上限就停下，交给人处理
+      if ((orphan.attempts || 0) >= 8) {
+        orphan.status = 'failed';
+        orphan.autoContinue = false;
+        orphan.bootPending = false;
+        orphan.updatedAt = now();
+        addLog(
+          orphan,
+          `机器连续 ${orphan.attempts} 次未实际执行，已停止自动重派；请检查桥或手动重试`,
+          'error'
+        );
+        addMessage(
+          orphan.roomId,
+          'system',
+          'system',
+          `「${orphan.title}」已连续 ${orphan.attempts} 次未真正执行，平台已停止自动重派。检查桥后手动重试。`
+        );
+        freeNode(node);
+        broadcastTask(orphan);
         continue;
       }
       // 机器其实没在跑这条：如实放回队列

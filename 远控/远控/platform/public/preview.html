@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>成果预览 · 苦力狗工厂</title>
+<link rel="icon" href="/assets/icons/favicon.ico" />
+<link rel="stylesheet" href="/css/app.css" />
+<style>
+  body { background: var(--bg, #f4f1ea); margin: 0; }
+  .pv-wrap { max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px; }
+  .pv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .pv-title { margin: 10px 0 4px; font-size: clamp(20px, 3vw, 28px); line-height: 1.3; }
+  .pv-meta { color: var(--faint); font-size: 12px; }
+  .pv-summary { margin: 16px 0 24px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: #fdfcf9; line-height: 1.85; font-size: 13px; color: var(--text-2); }
+  .pv-section-title { margin: 26px 0 12px; font-size: 12px; letter-spacing: .12em; color: var(--faint); }
+  .pv-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .pv-gallery img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+  .pv-table-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+  th { background: #f7f4ee; position: sticky; top: 0; z-index: 1; font-weight: 600; }
+  .pv-search { margin: 8px 0; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+  .pv-files { display: flex; flex-direction: column; gap: 6px; }
+  .pv-file { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; text-decoration: none; color: inherit; font-size: 12px; }
+  .pv-empty { color: var(--faint); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="pv-wrap">
+  <div class="pv-head">
+    <div>
+      <span class="mono-label">DELIVERY PREVIEW</span>
+      <h1 class="pv-title" id="pvTitle">加载中…</h1>
+      <div class="pv-meta" id="pvMeta"></div>
+    </div>
+    <a class="landing-btn" href="/">回工作区</a>
+  </div>
+  <div class="pv-summary" id="pvSummary"></div>
+  <div id="pvBody"></div>
+</div>
+<script>
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmtSize = (b) => (b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round((b || 0) / 1024)) + ' KB');
+  const id = new URLSearchParams(location.search).get('id') || '';
+  async function load() {
+    const body = document.getElementById('pvBody');
+    if (!id) { body.innerHTML = '<p class="pv-empty">缺少任务 ID</p>'; return; }
+    const res = await fetch('/api/tasks/' + encodeURIComponent(id) + '/preview', { credentials: 'include' });
+    if (!res.ok) { body.innerHTML = '<p class="pv-empty">加载失败（可能需要登录）</p>'; return; }
+    const data = await res.json();
+    document.getElementById('pvTitle').textContent = data.task.title;
+    const t = data.task;
+    document.getElementById('pvMeta').textContent =
+      `状态 ${t.status} · 进度 ${t.progress || 0}% · 产物 ${data.images.length + data.tables.length + data.files.length} 个`;
+    document.getElementById('pvSummary').innerHTML = data.summary
+      ? esc(data.summary).replace(/\n/g, '<br>')
+      : '<span class="pv-empty">这个任务还没有文字总结</span>';
+
+    const parts = [];
+    if (data.images.length) {
+      parts.push('<div class="pv-section-title">图片 ' + data.images.length + ' 张</div>');
+      parts.push('<div class="pv-gallery">' + data.images.slice(0, 12).map((img) =>
+        `<a href="${esc(img.url)}" target="_blank"><img src="${esc(img.url)}" alt="${esc(img.name)}" loading="lazy"></a>`
+      ).join('') + '</div>');
+    }
+    data.tables.forEach((tb, idx) => {
+      parts.push(`<div class="pv-section-title">${esc(tb.name)} · 共 ${tb.total} 行</div>`);
+      parts.push(`<input class="pv-search" data-table="${idx}" placeholder="搜索内容…">`);
+      parts.push(`<div class="pv-table-wrap"><table id="tbl${idx}"><thead><tr>${tb.header.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map((r) => `<tr>${r.map((c) => `<td title="${esc(c)}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+    });
+    if (data.files.length) {
+      parts.push('<div class="pv-section-title">文件 ' + data.files.length + ' 个</div>');
+      parts.push('<div class="pv-files">' + data.files.map((f) =>
+        `<a class="pv-file" href="${esc(f.url)}"><span>${esc(f.name)}</span><small>${fmtSize(f.size)}</small></a>`
+      ).join('') + '</div>');
+    }
+    body.innerHTML = parts.join('') || '<p class="pv-empty">这个任务还没有产物</p>';
+    document.querySelectorAll('.pv-search').forEach((input) => {
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        const table = document.getElementById('tbl' + input.dataset.table);
+        if (!table) return;
+        table.querySelectorAll('tbody tr').forEach((tr) => {
+          tr.style.display = !q || tr.textContent.toLowerCase().includes(q) ? '' : 'none';
+        });
+      });
+    });
+  }
+  load();
+</script>
+</body>
+</html>
